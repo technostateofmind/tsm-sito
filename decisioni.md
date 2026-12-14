@@ -182,3 +182,11 @@
 - Il sito non legge dal Drive: quando nasce un articolo le sue immagini vengono copiate, rimpicciolite, in `media/<slug>/`.
 - 14/12 sera: tolti i 26 video dai 13 articoli che li avevano (ok di Tia); restano le immagini. Il repository scende da
   circa 86 MB a 7 MB di media.
+
+## 14/12/2026 (sera) — Completato da Instagram cio' che e' pubblico
+- **Interviews:** cercate nelle caption di tutti i post dal 1/12/2025 (460 post). Trovate venti interviste: diciannove
+  Before the Drop e una After the Drop (Richey V, 5/3/2026). Aggiunte tutte con la cover del post.
+- **Top Track:** aggiunti settembre, ottobre e novembre 2026 dai tre post "selection". Nomi degli artisti come sulle cover.
+  Immagini: ritaglio 4:3 della fascia centrale della cover, senza scritte (come per i mesi precedenti). Mancano i link
+  Spotify delle quindici tracce e due label (Cristina Lazic "Dance To The Beat", IDEMI "Feel The Power"): nelle caption
+  c'e' solo l'handle Instagram della label, non il nome.

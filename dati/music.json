@@ -2,6 +2,111 @@
  "playlist": "4u2btfwg3st2f2wZVAWOSU",
  "selections": [
   {
+   "month": "November",
+   "year": 2026,
+   "slug": "november-2026",
+   "image": "immagini/music/november.jpg",
+   "instagram": "https://www.instagram.com/p/DgiP5BrgX_7/",
+   "note": "On the cover PAWSA: \"WORLDWIDE\" came out on 27 November on PAWZ.",
+   "tracks": [
+    {
+     "artist": "IDEMI",
+     "title": "Feel The Power",
+     "label": ""
+    },
+    {
+     "artist": "PAWSA",
+     "title": "WORLDWIDE",
+     "label": "PAWZ"
+    },
+    {
+     "artist": "Kerri Chandler, Troy Denari, Dennis Quin, Bask",
+     "title": "You Are In My System (Bask Day By Day Remix)",
+     "label": "Kaoz Theory"
+    },
+    {
+     "artist": "Tiga, Rooléh",
+     "title": "Pleasure From The Bass (Rooléh Remix)",
+     "label": "Armada Music"
+    },
+    {
+     "artist": "Fonti",
+     "title": "Loco",
+     "label": "Nervous Records"
+    }
+   ]
+  },
+  {
+   "month": "October",
+   "year": 2026,
+   "slug": "october-2026",
+   "image": "immagini/music/october.jpg",
+   "instagram": "https://www.instagram.com/p/DfSX6sFDFRW/",
+   "note": "On the cover Franky Rizardo: \"Marido Dansa\" came out on 2 October on LTF Records, the same month his sunrise b2b with Michael Bibi at Burning Man came out in full.",
+   "tracks": [
+    {
+     "artist": "Franky Rizardo",
+     "title": "Marido Dansa",
+     "label": "LTF Records"
+    },
+    {
+     "artist": "Kolter, L.P. Rhythm",
+     "title": "Hey Everybody (L.P. Rhythm Remix)",
+     "label": "Positiva"
+    },
+    {
+     "artist": "ANOTR",
+     "title": "Out of My Head",
+     "label": "NO ART"
+    },
+    {
+     "artist": "Joseph Capriati",
+     "title": "Saudade",
+     "label": "Saved Records"
+    },
+    {
+     "artist": "Reboot",
+     "title": "Haha",
+     "label": "Solid Grooves Records"
+    }
+   ]
+  },
+  {
+   "month": "September",
+   "year": 2026,
+   "slug": "september-2026",
+   "image": "immagini/music/september.jpg",
+   "instagram": "https://www.instagram.com/p/Dejl88_lKDH/",
+   "note": "On the cover Joseph Capriati and GENNARO: \"Control\" came out on 18 September on Metamorfosi Records, Capriati's second release on his own label and his first with GENNARO, the producer from Ischia. He road-tested it over the summer at his Ibiza residency.",
+   "tracks": [
+    {
+     "artist": "Max Dean, Luke Dean, Nafe Smallz",
+     "title": "Not A Problem",
+     "label": "Interscope"
+    },
+    {
+     "artist": "Cristina Lazic",
+     "title": "Dance To The Beat",
+     "label": ""
+    },
+    {
+     "artist": "Joseph Capriati, GENNARO",
+     "title": "Control",
+     "label": "Metamorfosi Records"
+    },
+    {
+     "artist": "Bautista, Gama",
+     "title": "Coco Loco",
+     "label": "Slacker 85"
+    },
+    {
+     "artist": "Easttown",
+     "title": "Back To The Flow",
+     "label": "LTF Records"
+    }
+   ]
+  },
+  {
    "month": "August",
    "tracks": [
     {
