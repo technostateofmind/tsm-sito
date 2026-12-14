@@ -156,3 +156,10 @@
   primo cerchio; corona di puntini piu' fine e con onda piu' bassa; forma d'onda in basso piu' bassa e piu' trasparente.
 - Dubbio sull'ultima richiesta, quindi due versioni: quella normale (cerchi) e `?logo=b`, dove a propagarsi non sono
   cerchi ma il contorno stesso del logo. Tia sceglie, l'altra si toglie.
+
+## 14/12/2026 (sera, ottavo giro) — Scelta la versione con le onde a forma di logo
+- Tia ha scelto la versione B ("non e' male"), con una correzione: i contorni che si propagano **non devono entrare
+  dentro la forma del logo**, solo allargarsi verso l'esterno.
+- Fatto: a propagarsi ora e' solo il **contorno esterno** del logo (il cerchio con la fascia orizzontale, senza i tre
+  tagli della S), file `assets/monogram-line.png`. Nasce appena fuori dal logo e si allarga, quindi dentro non passa mai
+  nessuna linea. Tolta dal codice la versione con i cerchi.

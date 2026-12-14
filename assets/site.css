@@ -401,9 +401,8 @@ html.intro-on{overflow:hidden}
 .intro .i-pause{display:none}
 .intro.on .i-play{display:none}.intro.on .i-pause{display:block}
 .sig{position:relative;width:min(40vh,74vw,380px);aspect-ratio:1;flex:none;transition:transform 1s cubic-bezier(.7,0,.84,0),opacity .45s ease .5s}
-/* circles leaving the logo outline, one per beat */
-.sig-ping{position:absolute;inset:39.9%;border-radius:50%;border:1px solid #fff;opacity:0;pointer-events:none;animation:sig-prop calc(var(--beat)*4) cubic-bezier(.2,.6,.4,1) calc(.6s + var(--i)*var(--beat)) infinite}
-.sig-echo{position:absolute;left:38%;top:50%;width:24%;height:auto;margin-top:-10.55%;opacity:0;pointer-events:none;display:none;animation:sig-echo calc(var(--beat)*4) cubic-bezier(.2,.6,.4,1) calc(.6s + var(--i)*var(--beat)) infinite}
+/* waves with the outer shape of the logo, one per beat: they only spread outwards, never inside the logo */
+.sig-echo{position:absolute;left:38%;top:50%;width:24%;height:auto;margin-top:-10.55%;opacity:0;pointer-events:none;animation:sig-echo calc(var(--beat)*4) cubic-bezier(.2,.6,.4,1) calc(.6s + var(--i)*var(--beat)) infinite}
 /* the logo: black with its white outline, still; the circles start from its outline */
 .sig-logo{position:absolute;inset:38%;display:flex;align-items:center;justify-content:center;animation:intro-pop .7s cubic-bezier(.2,1.4,.4,1) .2s backwards}
 .sig-logo img{width:100%;height:auto;display:block}
@@ -421,7 +420,6 @@ html.intro-on{overflow:hidden}
 .wave{display:block;width:200%;min-width:2200px;height:100%;fill:currentColor;opacity:.3;animation:intro-scroll calc(var(--beat)*24) linear infinite;transition:opacity .3s}
 /* playing */
 .intro.on .sig-bars b{opacity:1;animation:sig-dance calc(var(--beat)*var(--t)) ease-in-out calc(var(--k)*-37ms) infinite alternate}
-.intro.on .sig-ping{animation:sig-prop-on calc(var(--beat)*2) cubic-bezier(.2,.6,.4,1) calc(var(--i)*var(--beat)*.5) infinite}
 .intro.on .sig-echo{animation-duration:calc(var(--beat)*2);animation-delay:calc(var(--i)*var(--beat)*.5)}
 .intro.on .wave{opacity:.75}
 .intro.out .sig{transform:scale(7);opacity:0}
@@ -429,11 +427,8 @@ html.intro-on{overflow:hidden}
 @keyframes intro-fade{from{opacity:0}}
 @keyframes intro-pop{from{transform:scale(0)}}
 @keyframes intro-scroll{to{transform:translateX(-50%)}}
-@keyframes sig-prop{0%{inset:39.9%;opacity:.55}100%{inset:12%;opacity:0}}
-@keyframes sig-prop-on{0%{inset:39.9%;opacity:.8}100%{inset:6%;opacity:0}}
-@keyframes sig-echo{0%{transform:scale(1);opacity:.6}100%{transform:scale(2.4);opacity:0}}
+@keyframes sig-echo{0%{transform:scale(1.05);opacity:0}10%{opacity:.5}100%{transform:scale(2.3);opacity:0}}
 @keyframes sig-run{0%,40%,100%{transform:scaleY(.07)}16%{transform:scaleY(.4)}}
 @keyframes sig-dance{from{transform:scaleY(calc(var(--h)*.85))}to{transform:scaleY(calc(var(--h)*.3))}}
 @media (max-width:600px){.intro{padding-bottom:72px}.intro-wave{height:72px}.intro-enter{font-size:11px;padding:13px 22px 13px 18px}}
-@media (prefers-reduced-motion:reduce){.intro *,.intro *:before{animation:none!important}.intro{transition:opacity .2s,visibility 0s linear .2s}.sig-ping{display:none}}
-.intro.lg-b .sig-ping{display:none}.intro.lg-b .sig-echo{display:block}
+@media (prefers-reduced-motion:reduce){.intro *,.intro *:before{animation:none!important}.intro{transition:opacity .2s,visibility 0s linear .2s}}
