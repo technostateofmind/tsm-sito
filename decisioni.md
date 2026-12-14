@@ -146,3 +146,13 @@
 - Fatto: nuovo file `assets/monogram-outline.png` (il monogramma nero con il bordo bianco, ricavato dal monogramma
   bianco). Tolto il cerchio nero col bordo attorno al logo. Il logo sta fermo. I cerchi partono dalla circonferenza del
   logo. Il tasto e' trasparente con bordo bianco e diventa pieno solo al passaggio del mouse.
+
+## 14/12/2026 (sera, settimo giro) — Apertura piu' piccola e piu' delicata
+- Indicazioni di Tia: logo piu' piccolo; cerchi molto piu' piccoli (arrivavano sulla scritta); via il cerchio piu' bianco
+  che pulsa; onde e cerchi piu' delicati pur restando a 128 BPM; il contorno del logo "fatto dai cerchi che si propagano".
+- Fatto: tutto il gruppo logo + onde e' piu' piccolo (da 480 a 380 px al massimo) e il logo dentro e' passato dal 30% al
+  24%; i cerchi nascono sulla circonferenza del logo e si fermano molto prima della scritta; nascono gia' tenui e
+  svaniscono, senza lampo bianco; il contorno del logo ha lo stesso spessore sottile dei cerchi, cosi' si legge come il
+  primo cerchio; corona di puntini piu' fine e con onda piu' bassa; forma d'onda in basso piu' bassa e piu' trasparente.
+- Dubbio sull'ultima richiesta, quindi due versioni: quella normale (cerchi) e `?logo=b`, dove a propagarsi non sono
+  cerchi ma il contorno stesso del logo. Tia sceglie, l'altra si toglie.

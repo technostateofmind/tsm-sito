@@ -234,15 +234,16 @@ def intro_overlay():
         h = 1.0 if k % 12 == 0 else prev
         rb += f'<i style="--a:{k * 360 / n:.2f}deg"><b style="--h:{h:.2f};--k:{k};--t:{rnd.choice([1, 1, 2])}"></b></i>'
     pings = ''.join(f'<span class="sig-ping" style="--i:{i}"></span>' for i in range(4))
+    echoes = ''.join(f'<img class="sig-echo" src="assets/monogram-line.png" alt="" style="--i:{i}">' for i in range(4))
     # bottom waveform: four bars per beat, the first of each beat is the kick; 96 bars = 24 beats, drawn twice for a seamless loop
     bars = []
     for k in range(96):
         env = .45 + .55 * (.5 - .5 * math.cos(k / 96 * 4 * math.pi))
         bars.append(env * (.82 + .18 * rnd.random()) if k % 4 == 0 else env * (.12 + .42 * rnd.random()))
-    rects = ''.join(f'<rect x="{k * 5}" y="{50 - h * 46:.1f}" width="2.2" height="{h * 92:.1f}"/>' for k, h in enumerate(bars * 2))
-    seen = "try{if(sessionStorage.getItem('tsm-intro')&&!/[?&]intro\\b/.test(location.search))document.getElementById('intro').remove();else document.documentElement.classList.add('intro-on')}catch(e){document.documentElement.classList.add('intro-on')}"
+    rects = ''.join(f'<rect x="{k * 5}" y="{50 - h * 34:.1f}" width="1.7" height="{h * 68:.1f}"/>' for k, h in enumerate(bars * 2))
+    seen = "try{if(sessionStorage.getItem('tsm-intro')&&!/[?&]intro\\b/.test(location.search))document.getElementById('intro').remove();else document.documentElement.classList.add('intro-on')}catch(e){document.documentElement.classList.add('intro-on')}if(/[?&]logo=b/.test(location.search))document.getElementById('intro').classList.add('lg-b')"
     return (f'<div id="intro" class="intro" role="dialog" aria-label="{SITE_NAME}"><script>{seen}</script>'
-            f'<div class="sig">{pings}<div class="sig-bars" aria-hidden="true">{rb}</div>'
+            f'<div class="sig">{pings}{echoes}<div class="sig-bars" aria-hidden="true">{rb}</div>'
             '<span class="sig-logo"><img src="assets/monogram-outline.png" alt=""></span></div>'
             f'<img class="ir-word" src="assets/wordmark-white.png" alt="{SITE_NAME}">'
             '<button class="intro-enter" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M8 5v14l11-7z"/><path class="i-pause" d="M7 5.5h3.6v13H7zM13.4 5.5H17v13h-3.6z"/></svg><span>Press play</span></button>'
