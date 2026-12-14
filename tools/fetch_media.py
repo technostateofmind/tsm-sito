@@ -45,7 +45,8 @@ def before_the_drop():
     b = load('interviews') or {'interviews': []}
     missing = [i for i in b['interviews'] if not os.path.exists(os.path.join(ROOT, 'immagini', 'btd', i['ig'] + '.jpg'))]
     src = os.environ.get('APIFY_DATASET_URL', '').strip()
-    if not missing: return
+    wanted = [w for w in (load('_da_scaricare') or []) if not os.path.exists(os.path.join(ROOT, w['to']))]
+    if not missing and not wanted: return
     if not src:
         print('Interviews: ' + ', '.join(i['artist'] for i in missing) + ' without cover (no APIFY_DATASET_URL given)'); return
     try:
@@ -54,6 +55,15 @@ def before_the_drop():
     except Exception as ex:
         print(f'Before the Drop: dataset not readable: {ex}'); return
     covers = {x.get('shortCode'): x.get('displayUrl') for x in items if x.get('displayUrl')}
+    # other covers asked for by hand: dati/_da_scaricare.json = [{"ig": "<post code>", "to": "immagini/..."}]
+    for w in (load('_da_scaricare') or []):
+        dst = os.path.join(ROOT, w['to'])
+        if os.path.exists(dst): continue
+        print(f'Cover {w["ig"]}')
+        url = covers.get(w['ig'])
+        if not url: print('  not in the dataset'); continue
+        try: save(get(url), dst, 300)
+        except Exception as ex: print(f'  {ex}')
     for i in missing:
         print(f'Interview {i["artist"]} ({i["ig"]})')
         url = covers.get(i['ig'])
