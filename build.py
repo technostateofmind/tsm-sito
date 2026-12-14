@@ -25,6 +25,7 @@ from PIL import Image
 ROOT = os.path.dirname(os.path.abspath(__file__))      # sito/
 TSM  = os.environ.get('TSM_ORIGINALI') or os.path.dirname(ROOT)   # where the original photos/videos live, if reachable
 OUT  = os.path.join(ROOT, 'out')
+PROVA = os.environ.get('SITO_PUBBLICO') != '1'             # trial period: search engines are asked to stay out
 LIB  = os.path.join(ROOT, 'media')                      # web-ready media of the articles, in the repo
 ART  = os.path.join(ROOT, 'articoli')
 NO_MEDIA = '--no-media' in sys.argv
@@ -126,6 +127,7 @@ def head(title, depth, desc='', og=None):
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
+{'<meta name="robots" content="noindex, nofollow">' if PROVA else ''}
 {f'<meta property="og:image" content="{esc(p+og)}">' if og else ''}
 <meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}">
 <link rel="icon" href="{p}assets/monogram-white.png">
@@ -152,7 +154,7 @@ def footer(depth):
 <img class="foot-logo" src="{p}assets/monogram-white.png" alt="TSM">
 <p class="foot-claim">We talk with the scene, not about it.</p>
 <p class="foot-links"><a href="{IG}" target="_blank" rel="noopener">Instagram</a> · <a href="https://open.spotify.com/playlist/{SPOTIFY_PLAYLIST}" target="_blank" rel="noopener">Spotify</a> · <a href="{p}about/index.html#contact">Contact</a></p>
-<p class="foot-copy">© {year} {SITE_NAME}. Preview build, not public.</p>
+<p class="foot-copy">© {year} {SITE_NAME}.{' Preview build, not public.' if PROVA else ''}</p>
 </div></footer>
 <script src="{p}assets/site.js"></script></body></html>'''
 

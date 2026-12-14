@@ -29,6 +29,7 @@ jobs:
           cache: pip
       - run: pip install -r requirements.txt
       - run: python build.py
+      - run: rm -f out/_artifact-index.html   # serve solo per l'anteprima dentro Claude
       - uses: actions/upload-pages-artifact@v3
         with:
           path: out

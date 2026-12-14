@@ -75,3 +75,8 @@
   generati dai post usciti; periodo di prova, poi `www.technostateofmind.com` (dominio su Namecheap, posta su
   Google Workspace: si aggiunge solo il record `www`); newsletter con un servizio esterno.
 - La scritta "Preview build, not public." nel footer resta per tutto il periodo di prova.
+- Periodo di prova: ogni pagina porta `noindex, nofollow`, cosi' Google non mette in lista l'indirizzo di prova.
+  Il giorno della messa online si imposta `SITO_PUBBLICO=1` nel workflow: spariscono sia il noindex sia la
+  scritta "Preview build, not public.".
+- Prima build in cloud riuscita il 14/12/2026 (build 14 s, pubblicazione 9 s). Controllo dal browser: 170 file
+  su 170 rispondono, 42 link interni su 42, nessun errore in console, video degli articoli in riproduzione.
