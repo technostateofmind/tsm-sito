@@ -121,3 +121,12 @@
   poi lo schermo si apre in due lungo la linea e sotto c'e' il sito. Il suono si puo' togliere: funzione `kicks` in `site.js`.
 - **Copertina OFFCLUB su mobile:** prima era ritagliata e tagliava il logo a sinistra. Ora l'immagine e' intera (16:9) e il
   titolo sta sotto, non sopra.
+
+## 14/12/2026 (sera, quarto giro) — Apertura a cerchi
+- Indicazioni di Tia: togliere la scritta attorno al logo, togliere l'asta del giradischi, logo non invertito (bianco su
+  nero) con il suo **contorno bianco che ha anche lui le onde sonore**, e attorno solo i cerchi delle onde.
+- Fatto cosi': monogramma dentro il suo cerchio bianco; attorno al cerchio una corona di puntini che al play diventano
+  un'onda sonora circolare; piu' fuori quattro cerchi sottili che al play si allargano a tempo, come onde. Sotto la
+  scritta Techno State of Mind e il tasto PRESS PLAY. Restano i quattro colpi di cassa al play (in attesa del si' o no di Tia).
+- La versione "linea piatta che diventa onda" (terzo giro) non e' stata buttata: si vede aggiungendo `?intro=line`
+  all'indirizzo, per confrontarle. Quando Tia sceglie, l'altra si toglie dal codice.

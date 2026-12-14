@@ -216,24 +216,42 @@ def interview_cards(p, limit=None):
     return out
 
 def intro_overlay():
-    """Opening screen of the home page. Silence first: a flat line across the screen, the two logos and a play button.
-    Pressing play turns the line into a sound wave (and plays four soft kicks), then the screen opens on the site.
+    """Opening screen of the home page. Silence first, then "press play": the sound starts and the screen opens.
+    Default look (rings): the TSM monogram inside its white outline, a ring of dots around it and a few circles;
+    on play the dots become a circular sound wave, the circles ripple outwards, four soft kicks play.
+    Second look, kept for comparison (address ending in ?intro=line): a flat line that becomes a waveform.
     Shown once per browser session; with reduced motion it opens straight away."""
     rnd = random.Random(126)
-    n = 161; half = n // 2
-    bars = ''
+    # --- rings
+    n = 96; rb = ''
+    prev = .6
     for k in range(n):
+        prev = max(.22, min(1, prev + (rnd.random() - .5) * .55))
+        h = 1.0 if k % 12 == 0 else prev
+        rb += f'<i style="--a:{k * 360 / n:.2f}deg"><b style="--h:{h:.2f};--k:{min(k, n - k)};--t:{.3 + .34 * rnd.random():.2f}s"></b></i>'
+    circles = ''.join(f'<span class="sig-ring" style="--r:{r};--o:{o};--i:{i}"></span>' for i, (r, o) in enumerate([(31, .5), (36, .34), (42, .22), (49, .12)]))
+    rings = ('<div class="ir"><div class="sig">'
+             f'{circles}<span class="sig-ping"></span><span class="sig-ping"></span><span class="sig-ping"></span>'
+             f'<div class="sig-bars" aria-hidden="true">{rb}</div>'
+             '<span class="sig-logo"><img src="assets/monogram-white.png" alt=""></span></div>'
+             f'<img class="ir-word" src="assets/wordmark-white.png" alt="{SITE_NAME}">'
+             '<button class="intro-enter" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M8 5v14l11-7z"/><path class="i-pause" d="M7 5.5h3.6v13H7zM13.4 5.5H17v13h-3.6z"/></svg><span>Press play</span></button></div>')
+    # --- line
+    m = 161; half = m // 2; bars = ''
+    for k in range(m):
         d = abs(k - half)
-        fall = 1 - .88 * (d / half) ** 1.5                      # loud near the play button, quiet at the edges
+        fall = 1 - .88 * (d / half) ** 1.5
         h = max(.05, fall * (.28 + .72 * rnd.random()))
-        if d % 8 == 4: h = max(h, fall * .95)                   # a regular accent, like a kick on the grid
+        if d % 8 == 4: h = max(h, fall * .95)
         bars += f'<i style="--h:{h:.3f};--d:{d};--t:{.32 + .36 * rnd.random():.2f}s"></i>'
-    seen = "try{if(sessionStorage.getItem('tsm-intro')&&!/[?&]intro\\b/.test(location.search))document.getElementById('intro').remove();else document.documentElement.classList.add('intro-on')}catch(e){document.documentElement.classList.add('intro-on')}"
-    return (f'<div id="intro" class="intro" role="dialog" aria-label="{SITE_NAME}"><script>{seen}</script>'
-            f'<div class="intro-brand"><img class="intro-mono" src="assets/monogram-white.png" alt=""><img class="intro-word" src="assets/wordmark-white.png" alt="{SITE_NAME}"></div>'
+    line = (f'<div class="il"><div class="intro-brand"><img class="intro-mono" src="assets/monogram-white.png" alt=""><img class="intro-word" src="assets/wordmark-white.png" alt=""></div>'
             f'<div class="intro-line" aria-hidden="true">{bars}</div>'
             '<button class="intro-play" type="button" aria-label="Press play to enter"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M8.5 5.5v13l10.5-6.5z"/><path class="i-pause" d="M7 5.5h3.6v13H7zM13.4 5.5H17v13h-3.6z"/></svg></button>'
             '<span class="intro-hint">Press play</span></div>')
+    seen = ("var i=document.getElementById('intro'),q=location.search;"
+            "try{if(sessionStorage.getItem('tsm-intro')&&!/[?&]intro\\b/.test(q))i.remove();else document.documentElement.classList.add('intro-on')}catch(e){document.documentElement.classList.add('intro-on')}"
+            "if(/[?&]intro=line\\b/.test(q)){i.classList.remove('v-rings');i.classList.add('v-line')}")
+    return f'<div id="intro" class="intro v-rings" role="dialog" aria-label="{SITE_NAME}"><script>{seen}</script>{rings}{line}</div>'
 
 # ------------------------------------------------------------------ pages
 def page_home(arts):
