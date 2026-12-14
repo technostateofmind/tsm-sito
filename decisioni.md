@@ -190,3 +190,13 @@
   Immagini: ritaglio 4:3 della fascia centrale della cover, senza scritte (come per i mesi precedenti). Mancano i link
   Spotify delle quindici tracce e due label (Cristina Lazic "Dance To The Beat", IDEMI "Feel The Power"): nelle caption
   c'e' solo l'handle Instagram della label, non il nome.
+- **Interviews, secondo passaggio:** cercate anche le interviste senza "Before/After the Drop" nella caption (parole
+  come "intervistato", "prima del set", "right after stepping out of the booth") su tutti i post dal 1/8/2025 (565 post).
+  Trovate altre otto, tutte confermate dalla scritta sulla cover: GENNARO, Indira Paganotto (After), Josh Baker (After),
+  Blackchild, Frank Storm, Patrick Topping, Sidney Charles, Dimmish b2b Twenty Six. Totale **28**: 25 Before the Drop e
+  3 After the Drop. La prima e' del 24/11/2025: prima di quella data sul profilo non ce ne sono.
+  GENNARO e Josh Baker sono a Fabrique Milano con VISION, non all'Amnesia: segnato "With VISION".
+- **Come si scaricano le cover:** `dati/_da_scaricare.json` (lista di post e percorso) + avvio a mano della build con il
+  link di un dataset Apify. Se una cover da' "Network is unreachable", rileggere quel post da solo con Apify e rilanciare.
+- Le label delle Top Track di settembre-novembre vengono dagli handle Instagram delle caption (es. @savedrecords ->
+  Saved Records): da ricontrollare quando si aggiungono i link Spotify.
