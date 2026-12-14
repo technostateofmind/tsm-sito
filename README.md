@@ -22,8 +22,9 @@ del progetto TSM) fa ripartire la build, e un paio di minuti dopo il sito e' agg
 ## Aggiungere un articolo
 1. `articoli/AAAA-MM-GG_titolo-breve.md` con l'intestazione come gli altri.
 2. I suoi media in `media/AAAA-MM-GG_titolo-breve/`, numerati nell'ordine dell'intestazione:
-   immagini `NN.jpg` (lato lungo max 1400 px). **Solo immagini, niente video** (decisione del 14/12/2026): per un reel
-   si usa un fotogramma pulito. **Cover e slide pulite, senza il titolo in overlay di Instagram.**
+   immagini `NN.jpg` (lato lungo max 1400 px). **Solo immagini, niente video** (decisione del 14/12/2026): diventano
+   articolo solo i post con immagini; reel, caroselli video e clip dei DJ set non diventano articolo.
+   **Cover e slide pulite, senza il titolo in overlay di Instagram.**
    Le immagini pulite si prendono dall'archivio su Google Drive, cartella `materiali/` del post.
 3. Commit su `main`: la build parte da sola.
 

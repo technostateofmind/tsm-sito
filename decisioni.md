@@ -174,7 +174,9 @@
   `info@technostateofmind.com`, cartella "NON ELIMINARE — TSM ARCHIVIO — documenti per il sito", una cartella per post
   (`post/ANNO/AAAA-MM-GG_titolo-breve/` con `definitivi/`, `materiali/`, `scheda.txt`). Motivo: 2 TB gia' pagati con
   Workspace. Lo fa la skill `tsm-archivio-drive` alla fine di ogni post; lo fara' il gestionale.
-- **Gli articoli usano solo immagini, niente video** (Tia, 14/12). Motivo pratico: il collegamento Drive di Claude non
-  carica file oltre circa 7 MB, e senza video non serve installare niente sui computer. Per un reel l'articolo usa un
-  fotogramma pulito. I 21 articoli gia' online hanno ancora i loro video: da decidere se toglierli.
+- **Gli articoli usano solo immagini, niente video** (Tia, 14/12). Diventano articolo solo i post con immagini; **i post
+  fatti solo di video (reel, caroselli video, clip dei DJ set) non diventano articolo**. Se un carosello ha una slide
+  video, nell'articolo quella slide non c'e'. Motivo pratico: il collegamento Drive di Claude non carica file oltre circa
+  7 MB, e senza video non serve installare niente sui computer. I 21 articoli gia' online hanno ancora i loro video: da
+  decidere se toglierli.
 - Il sito non legge dal Drive: quando nasce un articolo le sue immagini vengono copiate, rimpicciolite, in `media/<slug>/`.
