@@ -3,7 +3,7 @@
 (it needs open internet, which GitHub Actions has and the team's computers do not need to have).
 
 - OFFCLUB: the YouTube thumbnail of every episode in dati/offclub.json -> immagini/offclub/tsm-offclub-NNN.jpg
-- Before the Drop: the cover of every reel in dati/beforethedrop.json -> immagini/btd/<code>.jpg
+- Before the Drop: the cover of every reel in dati/interviews.json -> immagini/btd/<code>.jpg
   (only when the workflow is started by hand with the link to an Apify dataset of our Instagram profile)
 
 Whatever it manages to download is then saved in the repository by the workflow, so it is fetched once.
@@ -42,12 +42,12 @@ def before_the_drop():
     """Instagram does not hand its pages to a build server, so the covers come from an Apify run on our profile:
     the workflow is started by hand with the link to that run's dataset (APIFY_DATASET_URL), which lists every
     post with the address of its cover. Without the link this step does nothing."""
-    b = load('beforethedrop') or {'interviews': []}
+    b = load('interviews') or {'interviews': []}
     missing = [i for i in b['interviews'] if not os.path.exists(os.path.join(ROOT, 'immagini', 'btd', i['ig'] + '.jpg'))]
     src = os.environ.get('APIFY_DATASET_URL', '').strip()
     if not missing: return
     if not src:
-        print('Before the Drop: ' + ', '.join(i['artist'] for i in missing) + ' without cover (no APIFY_DATASET_URL given)'); return
+        print('Interviews: ' + ', '.join(i['artist'] for i in missing) + ' without cover (no APIFY_DATASET_URL given)'); return
     try:
         sep = '&' if '?' in src else '?'
         items = json.loads(get(src + sep + 'fields=shortCode,displayUrl&clean=true&limit=1000', 60))
@@ -55,7 +55,7 @@ def before_the_drop():
         print(f'Before the Drop: dataset not readable: {ex}'); return
     covers = {x.get('shortCode'): x.get('displayUrl') for x in items if x.get('displayUrl')}
     for i in missing:
-        print(f'Before the Drop {i["artist"]} ({i["ig"]})')
+        print(f'Interview {i["artist"]} ({i["ig"]})')
         url = covers.get(i['ig'])
         if not url: print('  not in the dataset'); continue
         try: save(get(url), os.path.join(ROOT, 'immagini', 'btd', i['ig'] + '.jpg'), 300)

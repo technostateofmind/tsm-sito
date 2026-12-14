@@ -99,3 +99,16 @@
 - **Immagini che arrivano da fuori:** la build in cloud scarica le miniature YouTube e le cover dei reel che mancano e le
   salva nel repository (`tools/fetch_media.py`). Se un download non riesce il sito esce lo stesso (miniatura YouTube
   collegata direttamente, scheda senza foto).
+
+## 14/12/2026 (sera) — Secondo giro di correzioni di Tia
+- **Apertura rifatta:** il giradischi "realistico" non piaceva (vecchio stile). Ora e' stilizzata: un disco disegnato a linee
+  sottili che si tracciano e pulsano a tempo, il monogramma sull'etichetta bianca, la scritta che gira attorno, il braccio
+  ridotto a una linea, la forma d'onda che scorre in basso, il tasto "PRESS PLAY" per entrare. Sempre solo CSS e SVG.
+- **Home:** in grande solo l'ultimo episodio OFFCLUB, con la copertina di YouTube e il titolo; il clic porta alla pagina
+  OFFCLUB, dove si guarda. In home non parte nessun video e non c'e' il link diretto a YouTube. Via i tre episodi
+  precedenti e via Before the Drop dalla home. Sotto, cinque news piu' piccole su tre colonne (due su mobile) con la
+  casella "All news".
+- **Music → Interviews:** Before the Drop e After the Drop stanno insieme sotto la voce Interviews. Sette interviste
+  Before the Drop trovate sul profilo (aggiunte Bambounou & Fedele 1/10 e Darius Syrossian 23/9). **After the Drop:**
+  nessun post con questo nome nelle caption dal 16/8 al 14/12: la sezione e' pronta, mancano i link.
+- **OFFCLUB:** per episodio solo YouTube; resta il link allo show su Spotify in testa alla pagina.

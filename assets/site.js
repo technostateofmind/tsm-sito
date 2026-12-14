@@ -40,8 +40,8 @@ if(intro){
   const enter=()=>{if(intro.classList.contains('out'))return;intro.classList.add('out');try{sessionStorage.setItem('tsm-intro','1')}catch(e){}document.documentElement.classList.remove('intro-on');setTimeout(()=>intro.remove(),reduced?300:1300);};
   intro.addEventListener('click',enter);
   document.addEventListener('keydown',e=>{if(intro.isConnected&&!intro.classList.contains('out')&&(e.key==='Enter'||e.key===' '||e.key==='Escape')){e.preventDefault();enter();}});
-  const deck=intro.querySelector('.deck');
-  if(!reduced)intro.addEventListener('pointermove',e=>{if(intro.classList.contains('out'))return;deck.style.setProperty('--tx',((e.clientX/innerWidth-.5)*16).toFixed(1)+'deg');deck.style.setProperty('--ty',((.5-e.clientY/innerHeight)*10).toFixed(1)+'deg');});
+  const deck=intro.querySelector('.jog');
+  if(!reduced)intro.addEventListener('pointermove',e=>{if(intro.classList.contains('out'))return;deck.style.setProperty('--tx',((e.clientX/innerWidth-.5)*22).toFixed(1)+'deg');deck.style.setProperty('--ty',((.5-e.clientY/innerHeight)*18).toFixed(1)+'deg');});
 }
 // YouTube and Instagram play on the site: the thumbnail becomes the player
 document.addEventListener('click',e=>{
@@ -52,7 +52,7 @@ document.addEventListener('click',e=>{
     y.replaceWith(d);return;}
   const g=e.target.closest('a.btd[data-ig]');
   if(g){e.preventDefault();const m=document.createElement('div');m.className='ig-modal';
-    m.innerHTML='<button class="ig-close" aria-label="Close">×</button><iframe src="https://www.instagram.com/reel/'+encodeURIComponent(g.dataset.ig)+'/embed/" title="Instagram reel" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen scrolling="no"></iframe>';
+    m.innerHTML='<button class="ig-close" aria-label="Close">×</button><iframe src="https://www.instagram.com/p/'+encodeURIComponent(g.dataset.ig)+'/embed/" title="Instagram reel" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen scrolling="no"></iframe>';
     const close=()=>{m.remove();document.removeEventListener('keydown',esc)};const esc=k=>{if(k.key==='Escape')close()};
     m.addEventListener('click',x=>{if(x.target===m||x.target.classList.contains('ig-close'))close()});document.addEventListener('keydown',esc);document.body.appendChild(m);}
 });
