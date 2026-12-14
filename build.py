@@ -222,7 +222,7 @@ def interview_cards(p, limit=None):
     return out
 
 def intro_overlay():
-    """Opening screen of the home page, everything moving at 128 BPM: the TSM monogram inside its white outline,
+    """Opening screen of the home page, everything moving at 128 BPM: the TSM monogram in black with its white outline (still),
     circles that leave the outline and spread like sound waves (one per beat), a ring of dots with a wave running
     around it, a waveform scrolling at the bottom, the wordmark and a "Press play" button.
     On play the dots become a full circular sound wave, four soft kicks play and the site opens.
@@ -243,7 +243,7 @@ def intro_overlay():
     seen = "try{if(sessionStorage.getItem('tsm-intro')&&!/[?&]intro\\b/.test(location.search))document.getElementById('intro').remove();else document.documentElement.classList.add('intro-on')}catch(e){document.documentElement.classList.add('intro-on')}"
     return (f'<div id="intro" class="intro" role="dialog" aria-label="{SITE_NAME}"><script>{seen}</script>'
             f'<div class="sig">{pings}<div class="sig-bars" aria-hidden="true">{rb}</div>'
-            '<span class="sig-logo"><img src="assets/monogram-white.png" alt=""></span></div>'
+            '<span class="sig-logo"><img src="assets/monogram-outline.png" alt=""></span></div>'
             f'<img class="ir-word" src="assets/wordmark-white.png" alt="{SITE_NAME}">'
             '<button class="intro-enter" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M8 5v14l11-7z"/><path class="i-pause" d="M7 5.5h3.6v13H7zM13.4 5.5H17v13h-3.6z"/></svg><span>Press play</span></button>'
             f'<div class="intro-wave" aria-hidden="true"><svg class="wave" viewBox="0 0 {96 * 2 * 5} 100" preserveAspectRatio="none">{rects}</svg></div></div>')

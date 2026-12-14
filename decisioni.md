@@ -139,3 +139,10 @@
   ogni 8 battute); in basso e' tornata la forma d'onda che scorre, con quattro barre per battuta e la prima piu' alta
   (la cassa). Al play la corona diventa un'onda piena, i cerchi partono piu' fitti, quattro colpi di cassa, poi il sito.
 - Tolta dal codice la versione "linea piatta" (`?intro=line`): la direzione scelta e' questa. Resta nella storia del repository.
+
+## 14/12/2026 (sera, sesto giro) — Logo, tasto, niente pulsazione
+- Indicazioni di Tia: il tasto PRESS PLAY vuoto (solo bordo), non pieno bianco; il logo **nero con il contorno bianco**,
+  non bianco dentro un cerchio nero; il logo **non deve pulsare**; le onde partono dal contorno del logo.
+- Fatto: nuovo file `assets/monogram-outline.png` (il monogramma nero con il bordo bianco, ricavato dal monogramma
+  bianco). Tolto il cerchio nero col bordo attorno al logo. Il logo sta fermo. I cerchi partono dalla circonferenza del
+  logo. Il tasto e' trasparente con bordo bianco e diventa pieno solo al passaggio del mouse.
