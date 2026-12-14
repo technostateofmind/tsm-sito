@@ -4,10 +4,11 @@
 
 - OFFCLUB: the YouTube thumbnail of every episode in dati/offclub.json -> immagini/offclub/tsm-offclub-NNN.jpg
 - Before the Drop: the cover of every reel in dati/beforethedrop.json -> immagini/btd/<code>.jpg
+  (only when the workflow is started by hand with the link to an Apify dataset of our Instagram profile)
 
 Whatever it manages to download is then saved in the repository by the workflow, so it is fetched once.
 A failed download is never an error: the build falls back (YouTube thumbnail linked directly, text-only card)."""
-import html, io, json, os, re, sys, urllib.request
+import io, json, os, sys, urllib.request
 from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -38,22 +39,26 @@ def offclub():
             except Exception as ex: print(f'  {q}: {ex}')
 
 def before_the_drop():
+    """Instagram does not hand its pages to a build server, so the covers come from an Apify run on our profile:
+    the workflow is started by hand with the link to that run's dataset (APIFY_DATASET_URL), which lists every
+    post with the address of its cover. Without the link this step does nothing."""
     b = load('beforethedrop') or {'interviews': []}
-    for i in b['interviews']:
-        dst = os.path.join(ROOT, 'immagini', 'btd', i['ig'] + '.jpg')
-        if os.path.exists(dst): continue
+    missing = [i for i in b['interviews'] if not os.path.exists(os.path.join(ROOT, 'immagini', 'btd', i['ig'] + '.jpg'))]
+    src = os.environ.get('APIFY_DATASET_URL', '').strip()
+    if not missing: return
+    if not src:
+        print('Before the Drop: ' + ', '.join(i['artist'] for i in missing) + ' without cover (no APIFY_DATASET_URL given)'); return
+    try:
+        sep = '&' if '?' in src else '?'
+        items = json.loads(get(src + sep + 'fields=shortCode,displayUrl&clean=true&limit=1000', 60))
+    except Exception as ex:
+        print(f'Before the Drop: dataset not readable: {ex}'); return
+    covers = {x.get('shortCode'): x.get('displayUrl') for x in items if x.get('displayUrl')}
+    for i in missing:
         print(f'Before the Drop {i["artist"]} ({i["ig"]})')
-        try:
-            page = get(f'https://www.instagram.com/reel/{i["ig"]}/embed/').decode('utf-8', 'replace')
-            url = None
-            for pat in (r'class="EmbeddedMediaImage"[^>]*?src="([^"]+)"', r'<img[^>]+src="([^"]+)"[^>]*class="EmbeddedMediaImage"',
-                        r'\\"display_url\\":\\"(.+?)\\"', r'"display_url":"(.+?)"', r'\\"thumbnail_src\\":\\"(.+?)\\"', r'poster="([^"]+)"'):
-                m = re.search(pat, page)
-                if m: url = m.group(1); break
-            if not url: print(f'  no cover found in the embed page ({len(page)} bytes)'); continue
-            url = html.unescape(url).replace('\\\\/', '/').replace('\\/', '/')
-            url = re.sub(r'\\+u0026', '&', url)
-            save(get(url), dst, 300)
+        url = covers.get(i['ig'])
+        if not url: print('  not in the dataset'); continue
+        try: save(get(url), os.path.join(ROOT, 'immagini', 'btd', i['ig'] + '.jpg'), 300)
         except Exception as ex: print(f'  {ex}')
 
 if __name__ == '__main__':

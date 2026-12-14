@@ -8,6 +8,10 @@ on:
   schedule:
     - cron: '17 4 * * 1'   # lunedi' 04:17 UTC (05:17 in Italia d'inverno)
   workflow_dispatch:
+    inputs:
+      apify_dataset_url:
+        description: "Link al dataset Apify del nostro profilo Instagram (per scaricare le cover dei reel). Facoltativo."
+        required: false
 
 permissions:
   contents: write   # the build saves in the repository the images it downloads (tools/fetch_media.py)
@@ -30,6 +34,8 @@ jobs:
       - run: pip install -r requirements.txt
       - name: Scarica le immagini che mancano (miniature YouTube, cover dei reel)
         run: python tools/fetch_media.py
+        env:
+          APIFY_DATASET_URL: ${{ inputs.apify_dataset_url }}
       - name: Salva nel repository le immagini scaricate
         run: |
           if [ -n "$(git status --porcelain immagini)" ]; then
