@@ -168,3 +168,13 @@
 - Tia: le onde del logo devono propagarsi per piu' spazio, senza arrivare sulla scritta.
 - Fatto: le onde arrivano a 4,3 volte il logo (prima 2,3), sei in viaggio insieme invece di quattro, una per battuta.
   Misurato su tre schermi (1200x800, 1440x700, telefono 390x780): l'onda piu' larga si ferma 31-36 px sopra la scritta.
+
+## 14/12/2026 (sera) — Archivio dei post su Google Drive, articoli solo con immagini
+- **Archivio:** i file di ogni post (definitivi e materiali) si salvano su Google Drive, account
+  `info@technostateofmind.com`, cartella "NON ELIMINARE — TSM ARCHIVIO — documenti per il sito", una cartella per post
+  (`post/ANNO/AAAA-MM-GG_titolo-breve/` con `definitivi/`, `materiali/`, `scheda.txt`). Motivo: 2 TB gia' pagati con
+  Workspace. Lo fa la skill `tsm-archivio-drive` alla fine di ogni post; lo fara' il gestionale.
+- **Gli articoli usano solo immagini, niente video** (Tia, 14/12). Motivo pratico: il collegamento Drive di Claude non
+  carica file oltre circa 7 MB, e senza video non serve installare niente sui computer. Per un reel l'articolo usa un
+  fotogramma pulito. I 21 articoli gia' online hanno ancora i loro video: da decidere se toglierli.
+- Il sito non legge dal Drive: quando nasce un articolo le sue immagini vengono copiate, rimpicciolite, in `media/<slug>/`.
