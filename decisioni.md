@@ -80,3 +80,22 @@
   scritta "Preview build, not public.".
 - Prima build in cloud riuscita il 14/12/2026 (build 14 s, pubblicazione 9 s). Controllo dal browser: 170 file
   su 170 rispondono, 42 link interni su 42, nessun errore in console, video degli articoli in riproduzione.
+
+## 14/12/2026 (pomeriggio) — Modifiche chieste da Tia
+- **Home:** in apertura non c'e' piu' la news con piu' like ma **OFFCLUB**, con l'ultimo episodio che si guarda sul posto
+  (la miniatura diventa il player YouTube) e i tre precedenti sotto. Poi **Before the Drop** (quattro interviste), poi le
+  news, **ridotte a cinque** (la piu' recente larga, le altre quattro a coppie) con il link a tutte. La playlist resta a destra.
+- **OFFCLUB aggiornato** dal canale YouTube (letto con Apify il 14/12): aggiunti #009 Reelow, #010 Cristina Lazic,
+  #011 AMÉMÉ (uscito oggi). **#008 Michele Tiberio non c'e'**: sul canale esistono solo due clip, nessun episodio intero.
+  Senza link Spotify per #009-#011 (non letti). Il titolo YouTube del #011 dice "rhytm": sul sito e' scritto "rhythm".
+- **Before the Drop** (interviste nel backstage dell'Amnesia Milano) entra in **Music**, dopo le top track: cinque reel dal
+  profilo Instagram (ROSSI. 8/10, Silvie Loto 10/11, KOKO 17/11, Traumer 18/11, SOSA 24/11). "After the Drop": nessun post
+  con questo nome sul profilo dal 15/8 a oggi, quindi non c'e' ancora.
+- **Menu:** tutte le voci in maiuscolo, sottomenu compresi. Music: Top tracks, TSM playlist, Before the Drop, Artists to discover.
+- **About:** tolte le sezioni "The team" e "The magazine" (anche dai dati: il repository e' pubblico).
+- **Animazione di apertura** prima della home: un giradischi in 3D (solo CSS, nessuna libreria), il disco gira con il
+  monogramma TSM sull'etichetta, il braccio scende, compare la scritta Techno State of Mind e il tasto ENTER. Al clic il
+  disco viene verso lo schermo e si entra. Una volta per sessione; con "riduci movimento" attivo non gira niente.
+- **Immagini che arrivano da fuori:** la build in cloud scarica le miniature YouTube e le cover dei reel che mancano e le
+  salva nel repository (`tools/fetch_media.py`). Se un download non riesce il sito esce lo stesso (miniatura YouTube
+  collegata direttamente, scheda senza foto).

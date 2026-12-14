@@ -40,32 +40,6 @@
    "l": "organic distribution, no advertising"
   }
  ],
- "magazine": [
-  {
-   "k": "News",
-   "t": "Current affairs in the electronic music world: updates, announcements and movements within the scene — news, line-ups, releases."
-  },
-  {
-   "k": "Interviews",
-   "t": "In-depth features with DJs, key figures in electronic culture and clubbers, giving them a voice in the first person: during the event, before the set, right after it, or in more intimate moments. Video and written."
-  },
-  {
-   "k": "Focus",
-   "t": "In-depth features dedicated to DJs, labels and clubs, told from a curatorial perspective, through the voice of Techno State of Mind."
-  },
-  {
-   "k": "Charts & playlists",
-   "t": "Curated Spotify playlists and monthly charts. New releases, trends and emerging sounds relevant to the scene."
-  },
-  {
-   "k": "Event calendar",
-   "t": "Guides to events, club nights and festivals. Worldwide monthly calendars designed as a tool to navigate the scene."
-  },
-  {
-   "k": "Videos",
-   "t": "Reels, carousels and TikTok content that capture the most intense, curious and unexpected moments of a DJ set."
-  }
- ],
  "services": [
   {
    "k": "Live stories",
@@ -82,32 +56,6 @@
   {
    "k": "Best drops & highlights",
    "t": "The most intense moments from the sets, cut for Reels and carousels. Maximum sharing potential and event recognition."
-  }
- ],
- "team": [
-  {
-   "name": "Luca",
-   "role": "Founder · PR · Social media"
-  },
-  {
-   "name": "Alessandro",
-   "role": "PR · Social media · Copywriter"
-  },
-  {
-   "name": "Elio",
-   "role": "Graphic designer · Project manager · Art director"
-  },
-  {
-   "name": "Tia",
-   "role": "Creative director · Project manager · Film director"
-  },
-  {
-   "name": "Mario",
-   "role": "Copywriter · Creative"
-  },
-  {
-   "name": "Amin",
-   "role": "Adv · Music advisor"
   }
  ],
  "contact": {

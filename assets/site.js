@@ -33,3 +33,26 @@ if(counters.length){
   const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   counters.forEach(el=>reduced?el.textContent=(+el.dataset.to).toLocaleString('en-US'):run(el));
 }
+// opening animation (home): click, Enter or Space to go in; once per browser session
+const intro=document.getElementById('intro');
+if(intro){
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const enter=()=>{if(intro.classList.contains('out'))return;intro.classList.add('out');try{sessionStorage.setItem('tsm-intro','1')}catch(e){}document.documentElement.classList.remove('intro-on');setTimeout(()=>intro.remove(),reduced?300:1300);};
+  intro.addEventListener('click',enter);
+  document.addEventListener('keydown',e=>{if(intro.isConnected&&!intro.classList.contains('out')&&(e.key==='Enter'||e.key===' '||e.key==='Escape')){e.preventDefault();enter();}});
+  const deck=intro.querySelector('.deck');
+  if(!reduced)intro.addEventListener('pointermove',e=>{if(intro.classList.contains('out'))return;deck.style.setProperty('--tx',((e.clientX/innerWidth-.5)*16).toFixed(1)+'deg');deck.style.setProperty('--ty',((.5-e.clientY/innerHeight)*10).toFixed(1)+'deg');});
+}
+// YouTube and Instagram play on the site: the thumbnail becomes the player
+document.addEventListener('click',e=>{
+  if(e.metaKey||e.ctrlKey||e.shiftKey||e.button)return;
+  const y=e.target.closest('a.yt[data-yt]');
+  if(y){e.preventDefault();const d=document.createElement('div');d.className=y.className+' on';
+    d.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+encodeURIComponent(y.dataset.yt)+'?autoplay=1&rel=0" title="YouTube video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>';
+    y.replaceWith(d);return;}
+  const g=e.target.closest('a.btd[data-ig]');
+  if(g){e.preventDefault();const m=document.createElement('div');m.className='ig-modal';
+    m.innerHTML='<button class="ig-close" aria-label="Close">×</button><iframe src="https://www.instagram.com/reel/'+encodeURIComponent(g.dataset.ig)+'/embed/" title="Instagram reel" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen scrolling="no"></iframe>';
+    const close=()=>{m.remove();document.removeEventListener('keydown',esc)};const esc=k=>{if(k.key==='Escape')close()};
+    m.addEventListener('click',x=>{if(x.target===m||x.target.classList.contains('ig-close'))close()});document.addEventListener('keydown',esc);document.body.appendChild(m);}
+});

@@ -41,11 +41,11 @@ SPOTIFY_PLAYLIST = '4u2btfwg3st2f2wZVAWOSU'
 
 NAV = [
   ('News',    'news/index.html',    [('Latest','news/index.html'),('Ibiza','news/index.html#ibiza'),('Festivals','news/index.html#festivals'),('Releases','news/index.html#releases')]),
-  ('Music',   'music/index.html',   [('Top tracks','music/index.html#top-tracks'),('TSM playlist','music/index.html#playlist'),('Artists to discover','music/index.html#discover')]),
+  ('Music',   'music/index.html',   [('Top tracks','music/index.html#top-tracks'),('TSM playlist','music/index.html#playlist'),('Before the Drop','music/index.html#before-the-drop'),('Artists to discover','music/index.html#discover')]),
   ('Shop',    'shop/index.html',    [('Merchandising','shop/index.html')]),
   ('Tickets', 'tickets/index.html', [('Ibiza','tickets/index.html#ibiza'),('Worldwide','tickets/index.html#worldwide')]),
   ('OFFCLUB', 'offclub/index.html', [('The podcast','offclub/index.html'),('All episodes','offclub/index.html#episodes')]),
-  ('About',   'about/index.html',   [('Who we are','about/index.html#who'),('The magazine','about/index.html#magazine'),('Services','about/index.html#services'),('The team','about/index.html#team'),('Contact','about/index.html#contact')]),
+  ('About',   'about/index.html',   [('Who we are','about/index.html#who'),('Services','about/index.html#services'),('Contact','about/index.html#contact')]),
 ]
 SOCIAL = [('Instagram','https://www.instagram.com/techno.state.of.mind/','ig'),('TikTok','https://www.tiktok.com/@techno.state.of.mind','tt'),('Spotify','https://open.spotify.com/playlist/4u2btfwg3st2f2wZVAWOSU','sp'),('YouTube','https://www.youtube.com/@Techno_State_Of_Mind','yt')]
 ICONS = {
@@ -177,21 +177,78 @@ def spotify_box():
     inner = f'<div class="pl-list">{rows}</div><a class="btn" href="https://open.spotify.com/playlist/{SPOTIFY_PLAYLIST}" target="_blank" rel="noopener">Listen on Spotify</a>' if rows else spotify_embed().replace('{P}', '')
     return f'<aside class="side"><div class="side-block"><h4 class="side-title">TSM playlist</h4><p class="pl-sub">The tracks we are playing, updated every month.</p>{inner}</div></aside>'
 
+# ------------------------------------------------------------------ OFFCLUB / Before the Drop pieces
+PLAY = '<span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span>'
+
+def oc_thumb(e, size=1280):
+    """Episode thumbnail: the file in immagini/offclub/ when it is there (tools/fetch_media.py downloads the
+    missing ones during the cloud build), otherwise the YouTube one, linked directly. Returns (url, is_local)."""
+    rel = e.get('thumb') or f'immagini/offclub/tsm-offclub-{e["n"]:03d}.jpg'
+    if os.path.exists(os.path.join(ROOT, rel)):
+        return web_image(rel, f'media/offclub/{e["n"]:03d}.jpg', size), True
+    return f'https://i.ytimg.com/vi/{e["yt"]}/hqdefault.jpg', False
+
+def yt_player(e, p, cls='', badge='', size=1280, text=''):
+    """A thumbnail that becomes the YouTube player when clicked (site.js); without JS it is a link to YouTube."""
+    t, local = oc_thumb(e, size)
+    src = (p + t) if local else t
+    b = f'<span class="play-badge">{esc(badge)}</span>' if badge else ''
+    return f'<a class="yt {cls}" data-yt="{e["yt"]}" href="https://www.youtube.com/watch?v={e["yt"]}" target="_blank" rel="noopener" aria-label="Play OFFCLUB #{e["n"]:03d} {esc(e["guest"])}"><img src="{src}" alt="" loading="lazy">{b}{PLAY}{text}</a>'
+
+def btd_cards(p, limit=None):
+    b = dati('beforethedrop')
+    if not b: return ''
+    out = ''
+    for i in sorted(b['interviews'], key=lambda x: x['date'], reverse=True)[:limit]:
+        rel = f'immagini/btd/{i["ig"]}.jpg'
+        img = ''
+        if os.path.exists(os.path.join(ROOT, rel)):
+            img = f'<img src="{p}{web_image(rel, "media/btd/" + i["ig"] + ".jpg", 900)}" alt="" loading="lazy">'
+        w = f' With {esc(i["with"])}.' if i.get('with') else ''
+        cls = 'btd' if img else 'btd btd-noimg'
+        out += (f'<a class="{cls}" data-ig="{i["ig"]}" href="https://www.instagram.com/reel/{i["ig"]}/" target="_blank" rel="noopener" aria-label="Play Before the Drop: {esc(i["artist"])}">'
+                f'{img}{PLAY}<span class="btd-text"><span class="kicker">Before the Drop · {nice_date(i["date"])}</span><b>{esc(i["artist"])}</b><small>{esc(i.get("note",""))}{w}</small></span></a>')
+    return out
+
+def intro_overlay():
+    """Opening animation of the home page: a record with the TSM monogram on the label, the wordmark, click to enter.
+    Shown once per browser session; with reduced motion nothing spins."""
+    seen = "try{if(sessionStorage.getItem('tsm-intro')&&!/[?&]intro\\b/.test(location.search))document.getElementById('intro').remove();else document.documentElement.classList.add('intro-on')}catch(e){document.documentElement.classList.add('intro-on')}"
+    return (f'<div id="intro" class="intro" role="dialog" aria-label="{SITE_NAME}"><script>{seen}</script>'
+            '<div class="intro-stage"><div class="deck">'
+            '<div class="plinth"><i class="pl-start"></i><i class="pl-pitch"></i><i class="pl-knob"></i></div><div class="platter"></div><div class="vinyl-edge"></div>'
+            '<div class="vinyl"><div class="spin"><div class="grooves"></div><div class="label"><img src="assets/monogram-white.png" alt=""></div></div><div class="sheen"></div><div class="spindle"></div></div>'
+            '<div class="arm"><i class="arm-bar"></i><i class="arm-weight"></i><i class="arm-base"></i><i class="arm-head"></i></div>'
+            '</div></div>'
+            f'<img class="intro-word" src="assets/wordmark-white.png" alt="{SITE_NAME}">'
+            '<button class="intro-enter" type="button">Enter</button></div>')
+
 # ------------------------------------------------------------------ pages
 def page_home(arts):
-    hero = max(arts, key=lambda a: (a.get('likes') or 0, a['date']))
-    rest = [a for a in arts if a is not hero]
-    grid = ''.join(card(a, 0) for a in rest)
-    return head(SITE_NAME, 0, 'Electronic music, club culture and the people behind it. News, interviews, music and the OFFCLUB podcast.', hero['cover']) + header(0) + f'''
-<main class="wrap">
-<div class="cols">
-<section class="main">
-<section class="hero"><a href="news/{hero['slug']}.html">
-<img src="{hero['hero_img']}" alt="" style="object-position:{hero.get('focus','50% 30%')}">
-<div class="hero-text"><span class="kicker">News · {nice_date(hero['date'])}</span><h1>{esc(hero['title'])}</h1><p>{esc(hero.get('dek',''))}</p></div></a></section>
-<h2 class="sec-title">Latest news</h2><div class="grid">{grid}</div></section>
-{spotify_box()}
-</div></main>''' + footer(0)
+    o = dati('offclub'); eps = sorted(o['episodes'], key=lambda e: e['n'], reverse=True) if o else []
+    news = arts[:5]
+    oc = ''
+    og = news[0]['cover'] if news else None
+    if eps:
+        e0 = eps[0]; t0, local = oc_thumb(e0)
+        if local: og = t0
+        text = (f'<span class="hero-text"><span class="kicker">OFFCLUB #{e0["n"]:03d} · {nice_date(e0["date"])} · {esc(e0["duration"])}</span>'
+                f'<span class="h1">{esc(e0["guest"])}</span><span class="q">“{esc(e0["quote"])}”</span></span>')
+        more = ''
+        for e in eps[1:4]:
+            t, _ = oc_thumb(e, 640)
+            more += f'<a class="oc-mini" href="offclub/index.html#ep{e["n"]}"><img src="{t}" alt="" loading="lazy"><span><small>#{e["n"]:03d}</small><b>{esc(e["guest"])}</b></span></a>'
+        oc = (f'<section class="home-oc"><div class="oc-bar"><a href="offclub/index.html"><img class="oc-bar-logo" src="{o["logo"]}" alt="OFFCLUB"></a><span class="kicker">Latest episode</span></div>'
+              + yt_player(e0, '', 'wide16', text=text) +
+              f'<div class="oc-under"><p>{esc(e0["text"])}</p><div class="ep-btns"><a class="btn" href="https://www.youtube.com/watch?v={e0["yt"]}" target="_blank" rel="noopener">Watch on YouTube</a><a class="btn" href="offclub/index.html">All episodes</a></div></div>'
+              f'<div class="oc-minis">{more}</div></section>')
+    btd = btd_cards('', 4)
+    btd_sec = f'<h2 class="sec-title">Before the Drop <a class="sec-more" href="music/index.html#before-the-drop">All interviews</a></h2><div class="btd-row">{btd}</div>' if btd else ''
+    grid = ''.join(card(a, 0, big=(k == 0)) for k, a in enumerate(news))
+    body = (f'<main class="wrap"><div class="cols"><section class="main">{oc}{btd_sec}'
+            f'<h2 class="sec-title">Latest news <a class="sec-more" href="news/index.html">All news</a></h2><div class="grid grid-home">{grid}</div></section>'
+            f'{spotify_box()}</div></main>')
+    return head(SITE_NAME, 0, 'Electronic music, club culture and the people behind it. News, interviews, music and the OFFCLUB podcast.', og) + intro_overlay() + header(0) + body + footer(0)
 
 def page_news(arts):
     grid = ''.join(card(a, 1) for a in arts)
@@ -296,7 +353,10 @@ def page_music():
                 im = web_image(d['image'], f'media/music/{d["slug"]}.jpg', 900)
                 cards += f'<a class="card" href="{d["slug"]}.html"><div class="card-img"><img src="{p}{im}" alt="" loading="lazy"></div><div class="card-body"><span class="kicker">{nice_date(d["date"])}</span><h3>{esc(d["title"])}</h3><p>{esc(", ".join(a["name"] for a in d["artists"]))}</p></div></a>'
             disc += '<h3 class="sec-title" style="margin-top:36px">Previous features</h3><div class="grid grid-3">' + cards + '</div>'
-    return page_simple('Music', [('top-tracks','Top tracks of the month', top), ('discover','Artists to discover', disc or SOON), ('playlist','TSM playlist', spotify_embed().replace('{P}','../'))], desc='Top tracks of the month, artists to discover and the TSM playlist, chosen by Techno State of Mind.')
+    b = dati('beforethedrop'); blocks = [('top-tracks','Top tracks of the month', top)]
+    if b: blocks.append(('before-the-drop', b['title'], f'<p class="lead btd-lead">{esc(b["intro"])}</p><p class="kicker btd-partner">{esc(b["partner"])}</p><div class="btd-grid">{btd_cards(p)}</div>'))
+    blocks += [('discover','Artists to discover', disc or SOON), ('playlist','TSM playlist', spotify_embed().replace('{P}','../'))]
+    return page_simple('Music', blocks, desc='Top tracks of the month, Before the Drop interviews, artists to discover and the TSM playlist, chosen by Techno State of Mind.')
 
 def artist_block(a, p, compact=False):
     im = web_image(a['image'], f'media/artisti/{a["ig"]}.jpg', 640)
@@ -334,23 +394,22 @@ def page_offclub():
     p = '../'
     logo = f'<img class="oc-logo" src="{p}{o["logo"]}" alt="OFFCLUB">' if o.get('logo') else '<h1 class="page-title">OFFCLUB</h1>'
     eps = sorted(o['episodes'], key=lambda e: e['n'], reverse=True)
-    def thumb(e, size=1280):
-        return web_image(e['thumb'], f'media/offclub/{e["n"]:03d}.jpg', size) if e.get('thumb') else None
     def btns(e):
         b = f'<a class="btn btn-s" href="https://www.youtube.com/watch?v={e["yt"]}" target="_blank" rel="noopener">Watch on YouTube</a>'
         if e.get('sp'): b += f'<a class="btn btn-s" href="https://open.spotify.com/episode/{e["sp"]}" target="_blank" rel="noopener">Listen on Spotify</a>'
         return b
-    e0 = eps[0]; t0 = thumb(e0)
-    feat = f'''<div class="feat oc-feat"><a class="feat-img wide16" href="https://www.youtube.com/watch?v={e0["yt"]}" target="_blank" rel="noopener"><img src="{p}{t0}" alt=""><span class="play-badge">Latest episode</span></a>
-<div class="feat-side"><span class="ep-n">#{e0["n"]:03d}</span><h2 class="ep-title">{esc(e0["guest"])}</h2><p class="ep-q">“{esc(e0["quote"])}”</p><p class="ep-meta">{nice_date(e0["date"])} · {esc(e0["duration"])}</p><p class="ep-txt">{esc(e0["text"])}</p><div class="ep-btns">{btns(e0)}</div></div></div>'''
+    e0 = eps[0]; t0, local0 = oc_thumb(e0)
+    feat = (f'<div class="feat oc-feat" id="ep{e0["n"]}">' + yt_player(e0, p, 'feat-img wide16', 'Latest episode') +
+            f'<div class="feat-side"><span class="ep-n">#{e0["n"]:03d}</span><h2 class="ep-title">{esc(e0["guest"])}</h2><p class="ep-q">“{esc(e0["quote"])}”</p>'
+            f'<p class="ep-meta">{nice_date(e0["date"])} · {esc(e0["duration"])}</p><p class="ep-txt">{esc(e0["text"])}</p><div class="ep-btns">{btns(e0)}</div></div></div>')
     cards = ''
     for e in eps[1:]:
-        t = thumb(e, 900)
-        img = f'<img src="{p}{t}" alt="" loading="lazy">' if t else f'<div class="ep-noimg"><img src="{p}{o["logo"]}" alt=""></div>'
-        cards += f'<article class="ep"><a class="ep-img" href="https://www.youtube.com/watch?v={e["yt"]}" target="_blank" rel="noopener">{img}</a><div class="ep-body"><span class="ep-n">#{e["n"]:03d}</span><h3>{esc(e["guest"])}</h3><p class="ep-q">“{esc(e["quote"])}”</p><p class="ep-meta">{nice_date(e["date"])} · {esc(e["duration"])}</p><div class="ep-btns">{btns(e)}</div></div></article>'
+        cards += (f'<article class="ep" id="ep{e["n"]}">' + yt_player(e, p, 'ep-img', size=900) +
+                  f'<div class="ep-body"><span class="ep-n">#{e["n"]:03d}</span><h3>{esc(e["guest"])}</h3><p class="ep-q">“{esc(e["quote"])}”</p>'
+                  f'<p class="ep-meta">{nice_date(e["date"])} · {esc(e["duration"])}</p><div class="ep-btns">{btns(e)}</div></div></article>')
     intro = f'<div class="oc-head">{logo}<p class="lead">{esc(o["intro"])}</p><div class="ep-btns"><a class="btn" href="{o["youtube"]}" target="_blank" rel="noopener">YouTube channel</a><a class="btn" href="{o["spotify"]}" target="_blank" rel="noopener">Show on Spotify</a></div></div>'
-    body = f'<main class="wrap">{intro}{feat}<h2 class="sec-title" style="margin-top:40px">All episodes</h2><div class="eps">{cards}</div></main>'
-    return head('OFFCLUB — ' + SITE_NAME, 1, 'OFFCLUB, the interview series by Techno State of Mind with Ibiza Sonica, recorded in Ibiza.', t0) + header(1, 'OFFCLUB') + body + footer(1)
+    body = f'<main class="wrap">{intro}{feat}<h2 class="sec-title" id="episodes" style="margin-top:40px">All episodes</h2><div class="eps">{cards}</div></main>'
+    return head('OFFCLUB — ' + SITE_NAME, 1, 'OFFCLUB, the interview series by Techno State of Mind with Ibiza Sonica, recorded in Ibiza.', t0 if local0 else None) + header(1, 'OFFCLUB') + body + footer(1)
 
 def event_rows(evs):
     rows = ''
@@ -376,12 +435,10 @@ def page_about():
         if n.get('num'): nums += f'<div class="num"><b class="count" data-to="{n["num"]}">0</b><span>{esc(n["l"])}</span></div>'
         else: nums += f'<div class="num"><b>{esc(n["n"])}</b><span>{esc(n["l"])}</span></div>'
     who += '<div class="nums">' + nums + '</div>'
-    mag = '<div class="defs">' + ''.join(f'<div class="def"><h4>{esc(x["k"])}</h4><p>{esc(x["t"])}</p></div>' for x in a['magazine']) + '</div>'
     serv = '<p class="lead">Content production for clubs, festivals, labels and artists, with the same editorial vision as the magazine.</p><div class="defs">' + ''.join(f'<div class="def"><h4>{esc(x["k"])}</h4><p>{esc(x["t"])}</p></div>' for x in a['services']) + '</div>'
-    team = '<div class="team">' + ''.join(f'<div class="member"><h4>{esc(m["name"])}</h4><p>{esc(m["role"])}</p></div>' for m in a['team']) + '</div>'
     c = a['contact']
     contact = '<div class="ep-btns">' + f'<a class="btn" href="{c["instagram"]}" target="_blank" rel="noopener">Instagram</a><a class="btn" href="{c["tiktok"]}" target="_blank" rel="noopener">TikTok</a><a class="btn" href="{c["youtube"]}" target="_blank" rel="noopener">YouTube</a>' + (f'<a class="btn" href="mailto:{c["email"]}">{esc(c["email"])}</a>' if c.get('email') else '') + '</div>'
-    return page_simple('About', [('who','Who we are', who), ('magazine','The magazine', mag), ('services','Services', serv), ('team','The team', team), ('contact','Contact', contact)], desc='Techno State of Mind: a magazine dedicated to electronic culture and a content production platform.')
+    return page_simple('About', [('who','Who we are', who), ('services','Services', serv), ('contact','Contact', contact)], desc='Techno State of Mind: a magazine dedicated to electronic culture and a content production platform.')
 
 def page_shop():
     s = dati('shop')

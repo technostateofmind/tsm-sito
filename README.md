@@ -13,9 +13,10 @@ del progetto TSM) fa ripartire la build, e un paio di minuti dopo il sito e' agg
 | --- | --- |
 | `articoli/*.md` | un file per articolo: intestazione (title, dek, date, tags, media, instagram, likes, focus, details) e testo |
 | `media/<slug>/` | foto e video dell'articolo gia' in formato web (`01.jpg`, `02.mp4` + `02.jpg` di anteprima, `hero.jpg`) |
-| `dati/*.json` | music (selezioni del mese, artisti), offclub (episodi), shop, tickets, about |
+| `dati/*.json` | music (selezioni del mese, artisti), offclub (episodi), beforethedrop (interviste), shop, tickets, about |
 | `immagini/` | immagini delle sezioni fisse (music, offclub, shop, artisti, copertine) |
 | `assets/` | font, loghi, `site.css`, `site.js` |
+| `tools/fetch_media.py` | gira nella build in cloud: scarica le miniature YouTube degli episodi OFFCLUB e le cover dei reel Before the Drop che mancano, e la build le salva in `immagini/` |
 | `build.py` | il generatore: legge tutto quanto sopra e scrive `out/` (che non si salva nel repo) |
 
 ## Aggiungere un articolo
@@ -27,6 +28,16 @@ del progetto TSM) fa ripartire la build, e un paio di minuti dopo il sito e' agg
 
 Se la build trova un media citato nell'intestazione che non e' in `media/`, si ferma e dice quale manca:
 il sito online resta quello di prima.
+
+## Aggiungere un episodio OFFCLUB o un'intervista Before the Drop
+- OFFCLUB: una voce in `dati/offclub.json` (`n`, `guest`, `quote`, `date`, `duration`, `yt` = codice del video YouTube,
+  `sp` = codice dell'episodio Spotify se c'e', `text`). La miniatura la scarica la build. L'episodio piu' recente apre la home.
+- Before the Drop: una voce in `dati/beforethedrop.json` (`artist`, `date`, `ig` = codice del reel, `with`, `note`).
+- I video si guardano sul sito: la miniatura diventa il player di YouTube; i reel si aprono in una finestra sopra la pagina.
+
+## Animazione di apertura
+Solo in home, una volta per sessione del browser (per rivederla: aggiungere `?intro` all'indirizzo).
+Markup in `intro_overlay()` dentro `build.py`, stile e movimento in fondo a `assets/site.css`.
 
 ## Provare in locale (facoltativo)
 `pip install -r requirements.txt && python build.py`, poi aprire `out/index.html`.
