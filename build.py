@@ -27,7 +27,13 @@ ROOT = os.path.dirname(os.path.abspath(__file__))      # sito/
 TSM  = os.environ.get('TSM_ORIGINALI') or os.path.dirname(ROOT)   # where the original photos/videos live, if reachable
 OUT  = os.path.join(ROOT, 'out')
 PROVA = os.environ.get('SITO_PUBBLICO') != '1'             # trial period: search engines are asked to stay out
-LIB  = os.path.join(ROOT, 'media')                      # web-ready media of the articles, in the repo
+LIB  = os.path.join(ROOT, 'media')
+import hashlib
+def _ver():
+    h = hashlib.sha1()
+    for f in ('site.css', 'site.js'): h.update(open(os.path.join(ROOT, 'assets', f), 'rb').read())
+    return h.hexdigest()[:8]
+VER = _ver()   # changes whenever css or js change: browsers never pair a new page with an old stylesheet                      # web-ready media of the articles, in the repo
 ART  = os.path.join(ROOT, 'articoli')
 NO_MEDIA = '--no-media' in sys.argv
 
@@ -133,7 +139,7 @@ def head(title, depth, desc='', og=None):
 <meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}">
 <link rel="icon" href="{p}assets/monogram-white.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="{p}assets/site.css">
+<link rel="stylesheet" href="{p}assets/site.css?v={VER}">
 </head><body>'''
 
 def header(depth, section='News'):
@@ -157,7 +163,7 @@ def footer(depth):
 <p class="foot-links"><a href="{IG}" target="_blank" rel="noopener">Instagram</a> · <a href="https://open.spotify.com/playlist/{SPOTIFY_PLAYLIST}" target="_blank" rel="noopener">Spotify</a> · <a href="{p}about/index.html#contact">Contact</a></p>
 <p class="foot-copy">© {year} {SITE_NAME}.{' Preview build, not public.' if PROVA else ''}</p>
 </div></footer>
-<script src="{p}assets/site.js"></script></body></html>'''
+<script src="{p}assets/site.js?v={VER}"></script></body></html>'''
 
 def card(a, depth, big=False):
     p = '../'*depth
