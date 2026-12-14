@@ -236,7 +236,7 @@ def intro_overlay():
         prev = max(.22, min(1, prev + (rnd.random() - .5) * .55))
         h = 1.0 if k % 12 == 0 else prev
         rb += f'<i style="--a:{k * 360 / n:.2f}deg"><b style="--h:{h:.2f};--k:{k};--t:{rnd.choice([1, 1, 2])}"></b></i>'
-    echoes = ''.join(f'<img class="sig-echo" src="{asset("monogram-line.png")}" alt="" style="--i:{i}">' for i in range(4))
+    echoes = ''.join(f'<img class="sig-echo" src="{asset("monogram-line.png")}" alt="" style="--i:{i}">' for i in range(6))
     # bottom waveform: four bars per beat, the first of each beat is the kick; 96 bars = 24 beats, drawn twice for a seamless loop
     bars = []
     for k in range(96):

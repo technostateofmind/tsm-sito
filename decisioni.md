@@ -163,3 +163,8 @@
 - Fatto: a propagarsi ora e' solo il **contorno esterno** del logo (il cerchio con la fascia orizzontale, senza i tre
   tagli della S), file `assets/monogram-line.png`. Nasce appena fuori dal logo e si allarga, quindi dentro non passa mai
   nessuna linea. Tolta dal codice la versione con i cerchi.
+
+## 14/12/2026 (sera, nono giro) — Onde del logo piu' larghe
+- Tia: le onde del logo devono propagarsi per piu' spazio, senza arrivare sulla scritta.
+- Fatto: le onde arrivano a 4,3 volte il logo (prima 2,3), sei in viaggio insieme invece di quattro, una per battuta.
+  Misurato su tre schermi (1200x800, 1440x700, telefono 390x780): l'onda piu' larga si ferma 31-36 px sopra la scritta.
