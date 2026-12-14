@@ -216,30 +216,24 @@ def interview_cards(p, limit=None):
     return out
 
 def intro_overlay():
-    """Opening screen of the home page: a record drawn with thin lines (the jog wheel of a deck), the TSM monogram
-    on the label, the wordmark, a waveform running at the bottom and a "Press play" button to go in.
-    Shown once per browser session; with reduced motion nothing moves."""
+    """Opening screen of the home page. Silence first: a flat line across the screen, the two logos and a play button.
+    Pressing play turns the line into a sound wave (and plays four soft kicks), then the screen opens on the site.
+    Shown once per browser session; with reduced motion it opens straight away."""
     rnd = random.Random(126)
-    rings = ''.join(f'<circle r="{r}" pathLength="1" class="rg{" rb" if k % 5 == 4 else ""}" style="--i:{k}" transform="rotate({(k * 47) % 360})"/>'
-                    for k, r in enumerate(range(80, 201, 6)))
-    bars = []
-    for k in range(96):
-        env = .22 + .78 * (.5 - .5 * math.cos(k / 96 * 6 * math.pi))
-        bars.append(1.0 if k % 24 == 0 else max(.07, min(1, env * (.4 + .6 * rnd.random()))))
-    rects = ''.join(f'<rect x="{k * 5}" y="{50 - h * 46:.1f}" width="2.2" height="{h * 92:.1f}"/>' for k, h in enumerate(bars * 2))
+    n = 161; half = n // 2
+    bars = ''
+    for k in range(n):
+        d = abs(k - half)
+        fall = 1 - .88 * (d / half) ** 1.5                      # loud near the play button, quiet at the edges
+        h = max(.05, fall * (.28 + .72 * rnd.random()))
+        if d % 8 == 4: h = max(h, fall * .95)                   # a regular accent, like a kick on the grid
+        bars += f'<i style="--h:{h:.3f};--d:{d};--t:{.32 + .36 * rnd.random():.2f}s"></i>'
     seen = "try{if(sessionStorage.getItem('tsm-intro')&&!/[?&]intro\\b/.test(location.search))document.getElementById('intro').remove();else document.documentElement.classList.add('intro-on')}catch(e){document.documentElement.classList.add('intro-on')}"
     return (f'<div id="intro" class="intro" role="dialog" aria-label="{SITE_NAME}"><script>{seen}</script>'
-            '<span class="hud hud-l">Side A</span><span class="hud hud-r">126 BPM</span>'
-            '<div class="jog"><svg viewBox="-236 -236 472 472" aria-hidden="true">'
-            '<circle class="ping" r="200"/>'
-            f'<g class="rot"><circle class="strobe" r="214"/>{rings}'
-            '<path id="tsm-tp" d="M0,-62 A62,62 0 1,1 -0.01,-62" fill="none"/>'
-            '<text class="circ"><textPath href="#tsm-tp" textLength="382" lengthAdjust="spacing">TECHNO STATE OF MIND · WE TALK WITH THE SCENE, NOT ABOUT IT ·</textPath></text></g>'
-            '<g class="arm"><circle cx="206" cy="-206" r="9"/><line x1="206" y1="-206" x2="124" y2="-98"/><rect x="-9" y="-13" width="18" height="26" rx="2" transform="translate(121 -94) rotate(37)"/></g>'
-            '</svg><span class="jog-label"><img src="assets/monogram-white.png" alt=""></span></div>'
-            f'<span class="intro-word-wrap"><img class="intro-word" src="assets/wordmark-white.png" alt="{SITE_NAME}"></span>'
-            '<button class="intro-enter" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span>Press play</span></button>'
-            f'<div class="intro-wave" aria-hidden="true"><svg class="wave" viewBox="0 0 {96 * 2 * 5} 100" preserveAspectRatio="none">{rects}</svg></div></div>')
+            f'<div class="intro-brand"><img class="intro-mono" src="assets/monogram-white.png" alt=""><img class="intro-word" src="assets/wordmark-white.png" alt="{SITE_NAME}"></div>'
+            f'<div class="intro-line" aria-hidden="true">{bars}</div>'
+            '<button class="intro-play" type="button" aria-label="Press play to enter"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M8.5 5.5v13l10.5-6.5z"/><path class="i-pause" d="M7 5.5h3.6v13H7zM13.4 5.5H17v13h-3.6z"/></svg></button>'
+            '<span class="intro-hint">Press play</span></div>')
 
 # ------------------------------------------------------------------ pages
 def page_home(arts):

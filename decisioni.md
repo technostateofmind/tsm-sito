@@ -112,3 +112,12 @@
   Before the Drop trovate sul profilo (aggiunte Bambounou & Fedele 1/10 e Darius Syrossian 23/9). **After the Drop:**
   nessun post con questo nome nelle caption dal 16/8 al 14/12: la sezione e' pronta, mancano i link.
 - **OFFCLUB:** per episodio solo YouTube; resta il link allo show su Spotify in testa alla pagina.
+
+## 14/12/2026 (sera, terzo giro) — Apertura e copertina su mobile
+- **Apertura semplificata** attorno all'idea che a Tia e' piaciuta: "press play" e le onde sonore. Niente piu' disco ne'
+  logo invertito su fondo bianco (non piaceva). All'inizio c'e' silenzio: i due loghi (monogramma e scritta, bianchi su
+  nero), una linea piatta che attraversa lo schermo e un tasto play al centro. Premendo play la linea diventa un'onda
+  sonora che si muove a tempo, partono quattro colpi di cassa a volume basso (suono generato dal browser, nessun file),
+  poi lo schermo si apre in due lungo la linea e sotto c'e' il sito. Il suono si puo' togliere: funzione `kicks` in `site.js`.
+- **Copertina OFFCLUB su mobile:** prima era ritagliata e tagliava il logo a sinistra. Ora l'immagine e' intera (16:9) e il
+  titolo sta sotto, non sopra.
