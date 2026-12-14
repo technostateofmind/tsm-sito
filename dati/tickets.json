@@ -1,0 +1,118 @@
+{
+ "ibiza": [
+  {
+   "date": "2026-09-15",
+   "title": "Metamorfosi",
+   "club": "Amnesia Ibiza",
+   "lineup": "Joseph Capriati residency, every Tuesday until 29 September",
+   "url": "https://www.amnesia.es/en/party-info/metamorfosi/",
+   "cta": "Tickets"
+  },
+  {
+   "date": "2026-10-08",
+   "title": "Music On Closing, Day 1",
+   "club": "Pacha",
+   "lineup": "Marco Carola, Michael Bibi, Cloonee, Mason Collective, Frank Storm",
+   "url": "https://pacha.com/events",
+   "cta": "Tickets"
+  },
+  {
+   "date": "2026-10-09",
+   "title": "Music On Closing, Day 2",
+   "club": "Pacha",
+   "lineup": "Marco Carola, East End Dubs b2b Franky Rizardo b2b Ilario Alicante, Ale De Tuglie, Grace Arribas",
+   "url": "https://pacha.com/events",
+   "cta": "Tickets"
+  },
+  {
+   "date": "2026-10-09",
+   "title": "Hï Ibiza Closing Party",
+   "club": "Hï Ibiza",
+   "lineup": "Black Coffee, The Martinez Brothers, Paco Osuna, Adam Ten b2b Mita Gami, Maz b2b Antdot, Delilah · Club Room: Skepta, Gaskin, Laidlaw · Wild Corner: LF System, Melon Bomb",
+   "url": "https://www.hiibiza.com/events/2026/hi-ibiza-closing-party",
+   "cta": "Tickets"
+  },
+  {
+   "date": "2026-10-10",
+   "title": "Amnesia Closing Festival",
+   "club": "Amnesia Ibiza",
+   "lineup": "50 years dancing, from sun to sun. Line-up to be announced",
+   "url": "https://www.amnesia.es/en/party-info/amnesia-closing-festival",
+   "cta": "Tickets"
+  },
+  {
+   "date": "2026-10-10",
+   "title": "[UNVRS] Closing Party",
+   "club": "[UNVRS]",
+   "lineup": "Adriatique, Dennis Cruz, East End Dubs, Mochakk, The Martinez Brothers, Rafael, WhoMadeWho (hybrid DJ set) + special guest",
+   "url": "https://www.unvrs.com",
+   "cta": "Tickets"
+  },
+  {
+   "date": "2026-10-10",
+   "title": "ANTS Closing Party",
+   "club": "Ushuaïa Ibiza",
+   "lineup": "Vintage Culture b2b Loco Dice, East End Dubs b2b Hot Since 82, Andrea Oliva b2b Patrick Topping, Nic Fanciulli b2b Butch, Prunk b2b Fleur Shore, M-High b2b Marlie, Eliza Rose b2b Olive F, Raul Rodriguez",
+   "url": "https://www.theushuaiaexperience.com",
+   "cta": "Tickets"
+  },
+  {
+   "date": "2026-10-11",
+   "title": "Grand Closing Weekend, finale",
+   "club": "Pacha",
+   "lineup": "PAWSA, Miguelle & Tons",
+   "url": "https://pacha.com/events",
+   "cta": "Tickets"
+  },
+  {
+   "date": "2026-10-12",
+   "title": "Circoloco Closing Party",
+   "club": "DC-10",
+   "lineup": "Doors 16:00. Line-up to be announced",
+   "url": "https://www.circolocoibiza.com/event/ibiza-2026",
+   "cta": "Tickets"
+  }
+ ],
+ "worldwide": [
+  {
+   "date": "2026-09-13",
+   "title": "Prophecy Lisbon",
+   "club": "Terreiro das Missas, Belém, Lisbon",
+   "lineup": "Prospa b2b Seth Troxler, Miguelle & Tons, Sapian, Aryeh, Shia",
+   "url": "https://mato.pt",
+   "cta": "Tickets"
+  },
+  {
+   "date": "2026-10-03",
+   "title": "Jamie Jones presents Voyager, opening night",
+   "club": "Ironworks, London",
+   "lineup": "Jamie Jones (2010s set + future set), Seth Troxler, Adam Ten, Chez Damier b2b Manda Moor, Goosey b2b Florentia · 12:00–22:00",
+   "url": "https://ironworks.london",
+   "cta": "Tickets"
+  },
+  {
+   "date": "2026-10-10",
+   "title": "Eric Prydz",
+   "club": "Ironworks, London",
+   "lineup": "His first London show in six years. Sold out, waiting list open",
+   "url": "https://ironworks.london",
+   "cta": "Waiting list"
+  },
+  {
+   "date": "2026-10-22",
+   "title": "Luke Dean b2b Max Dean, eleven hours",
+   "club": "BRET, Amsterdam (ADE)",
+   "lineup": "08:00–19:00, no support, no changeover",
+   "url": "https://www.instagram.com/bret.bar/",
+   "cta": "Info"
+  },
+  {
+   "date": "2027-01-09",
+   "title": "Circoloco Thailand, three weekends",
+   "club": "Phuket, Thailand",
+   "lineup": "9, 16 and 23 January 2027. Line-up to be announced, sign-up open",
+   "url": "https://www.instagram.com/circolocoibiza/",
+   "cta": "Sign up"
+  }
+ ]
+}

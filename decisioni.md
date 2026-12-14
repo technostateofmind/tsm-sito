@@ -1,0 +1,77 @@
+# Sito TSM — decisioni
+
+## 11/09/2026 — Impostazione
+- Sito statico generato da build.py, in inglese, nero, modello mixmag.net. Prima anteprima
+  su claude.ai (artifact), poi link pubblico su GitHub Pages; il dominio vero si attacca
+  li' quando Tia decide.
+- Home: in copertina la news con piu' like (campo `likes`), immagini 4:3 come Mixmag
+  (anche le card sotto). Colonna playlist Spotify a destra sul web (6 tracce con
+  copertina), sotto i contenuti su mobile.
+- Articoli: titolo in minuscolo con nomi e cifre, sottotitolo, byline, carosello 4:5
+  senza overlay e senza cerchietti, corpo, riquadro "the details", tag, link al post IG.
+- Menu: News, Music, Shop, Tickets, OFFCLUB, About (About ultimo). Nomi del menu accanto
+  al logo; seconda riga nera con le sole icone social a destra (IG, TikTok, Spotify,
+  YouTube). Su mobile la seconda riga mostra a sinistra il nome della sezione che apre
+  la tendina, come Mixmag mobile.
+- Music: ultimo mese in risalto (foto pulita + colonna 5 tracce con play bianco che
+  apre Spotify), titoli in maiuscolo "AUGUST SELECTION", nessun testo prima della foto,
+  mesi precedenti come card con pagina propria; niente "unreleased"; "Artists You
+  Should Know" con 2-3 tracce per artista, ultimo post in risalto.
+- OFFCLUB: logo + miniature YouTube, ultimo episodio in risalto; link canale YouTube e
+  show Spotify.
+- Shop: pagina prodotto classica per la IBIZA 26 Tee, SOLD OUT; carosello modello
+  fronte, modello retro, grafica, tee flat; nessuna scritta "Merchandising".
+- Tickets: fac-simile con le serate Ibiza verificate + worldwide, link alle biglietterie.
+- About: testo delle slide, follower aggiornati (Apify) con conteggio animato, team con
+  Amin (Adv · Music advisor) e Mario (Copywriter · Creative).
+- Motivo GitHub Pages: link aperto a tutti, gratis, aggiornamento con un commit; Netlify
+  e hosting proprio scartati da Tia (ha scelto GitHub/Cloudflare).
+
+## Aperto
+- Email di contatto per About; logo OFFCLUB vettoriale; icona Spotify ufficiale
+  (`assets/spotify.svg`); miniatura episodio #003 Miluhska; Michele Tiberio e' un
+  episodio?; ATARASHI pubblicato?; licenza web del font Benzin.
+- Automazione: far uscire sul sito ogni nuova news in automatico (oggi: Claude scrive
+  l'articolo dalla scheda e rigenera, Tia fa commit+push).
+
+## 03/11/2026 — Primo aggiornamento dopo la prova 6
+- Aggiunti 8 articoli (le news uscite su Instagram dall'11/09 al 28/10 che hanno i media
+  sul computer A): ATARASHI/Franky Rizardo 05/09, Solomun b2b Bibi 21/09, Troxler vs
+  Mochakk 21/09, Capriati B3B 01/10, Chinonegro 02/10, Josh Baker Top 100 08/10, Luciano
+  08/10, Amnesia Gold Medallion 28/10. Totale 21 articoli.
+- `likes` compilati dai numeri Blotato (ultimo snapshot per ogni post); Ironworks portato da
+  367 a 438. Con la regola "in copertina la news con piu' like" la copertina della home
+  passa a Chinonegro (536). Gli altri articoli di settembre restano senza `likes` come
+  l'11/09 (Burning Man ne ha 2.171: se si compila, va lui in copertina). Da decidere con Tia.
+- Video web: pre-codificati con `encode_pending.py` (stessi parametri di build.py, rinomina
+  atomica) perche' la shell del Mac ha un limite di 180 s a chiamata e build.py codifica
+  in sequenza; build.py poi li trova gia' fatti e li salta.
+- Capriati B3B: i 3 video sono stati scaricati da Blotato (erano solo su B) in `video/`;
+  la foto ufficiale del closing e' solo su B, quindi la copertina e' un fotogramma del
+  video 2 (`foto/2026-10-01_capriati_closing_frame.jpg`, scelto per nitidezza). Da
+  sostituire quando la foto arriva su A.
+- Chinonegro: foto e video forniti da Tia senza autore, articolo senza riga di credito
+  (come il post). Luciano: clip tagliata dal 17,5 s come pubblicata
+  (`video/2026-10-08_luciano_speech_cut.mp4`). Solomun: ritaglio Glamcult ricostruito
+  (`foto/2026-09-21_solomun-bibi/glamcult_1_crop.jpg`).
+- Link interni fra articoli: markdown relativo (`[testo](<slug>.html)`), usato nel
+  Capriati B3B verso il post del 10/09.
+- Non ancora sul sito (post fatti su B, media non su A): Tresor.West 19/10, Solid Grooves
+  Records / Beave 16/10, Top Track settembre 16/10 (sezione Music), Festival Stories ADE
+  20/10, le sette news ADE del 20-22/10 (Gashouder, Stassy/Jobse, Mau P, Hawtin, Jamie
+  Jones/Troxler, Metamorfosi ADE, Mochakk), i tre caroselli Pacha (6, 10, 14/10).
+
+## 14/12/2026 — Il sito esce dal computer A: repository dell'organizzazione e build in cloud
+- Creata l'organizzazione GitHub `technostateofmind` (piano Free, proprietario `technostateofmind10-sys`) con
+  due repository: `tsm-sito` (pubblico, questo) e `tsm` (privato, per regole, template e schede). App GitHub di
+  Claude installata sui soli due repository. Motivo: nessuna dipendenza dai computer A, B, C; ogni membro del
+  team entra con il suo utente; GitHub Pages e' gratuito sui repository pubblici.
+- `build.py`: i media web degli articoli stanno nel repository (`media/<slug>/`) e la build li usa da li';
+  gli originali servono solo per aggiungerne di nuovi (variabile `TSM_ORIGINALI`). `out/` non si salva piu'
+  nel repository: lo produce GitHub Actions (workflow `Sito`) a ogni modifica, ogni lunedi' e a mano.
+- Punto di partenza: l'ultima versione su A (3/11/2026, 21 articoli). Nessuna modifica a pagine, stile e testi.
+- Ancora da fare, deciso con Tia il 14/12: reel Instagram e video YouTube incorporati in riproduzione; cover e
+  slide pulite conservate in uno storage cloud; pagine dai video del canale YouTube TSM OFF CLUB; articoli
+  generati dai post usciti; periodo di prova, poi `www.technostateofmind.com` (dominio su Namecheap, posta su
+  Google Workspace: si aggiunge solo il record `www`); newsletter con un servizio esterno.
+- La scritta "Preview build, not public." nel footer resta per tutto il periodo di prova.
