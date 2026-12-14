@@ -33,6 +33,9 @@ def _ver():
     h = hashlib.sha1()
     for f in ('site.css', 'site.js'): h.update(open(os.path.join(ROOT, 'assets', f), 'rb').read())
     return h.hexdigest()[:8]
+def asset(name):
+    """assets/<name>?v=<hash of the file>: when an image changes its address changes, so no browser keeps the old one"""
+    return f'assets/{name}?v=' + hashlib.sha1(open(os.path.join(ROOT, 'assets', name), 'rb').read()).hexdigest()[:8]
 VER = _ver()   # changes whenever css or js change: browsers never pair a new page with an old stylesheet                      # web-ready media of the articles, in the repo
 ART  = os.path.join(ROOT, 'articoli')
 NO_MEDIA = '--no-media' in sys.argv
@@ -233,7 +236,7 @@ def intro_overlay():
         prev = max(.22, min(1, prev + (rnd.random() - .5) * .55))
         h = 1.0 if k % 12 == 0 else prev
         rb += f'<i style="--a:{k * 360 / n:.2f}deg"><b style="--h:{h:.2f};--k:{k};--t:{rnd.choice([1, 1, 2])}"></b></i>'
-    echoes = ''.join(f'<img class="sig-echo" src="assets/monogram-line.png" alt="" style="--i:{i}">' for i in range(4))
+    echoes = ''.join(f'<img class="sig-echo" src="{asset("monogram-line.png")}" alt="" style="--i:{i}">' for i in range(4))
     # bottom waveform: four bars per beat, the first of each beat is the kick; 96 bars = 24 beats, drawn twice for a seamless loop
     bars = []
     for k in range(96):
@@ -243,7 +246,7 @@ def intro_overlay():
     seen = "try{if(sessionStorage.getItem('tsm-intro')&&!/[?&]intro\\b/.test(location.search))document.getElementById('intro').remove();else document.documentElement.classList.add('intro-on')}catch(e){document.documentElement.classList.add('intro-on')}"
     return (f'<div id="intro" class="intro" role="dialog" aria-label="{SITE_NAME}"><script>{seen}</script>'
             f'<div class="sig">{echoes}<div class="sig-bars" aria-hidden="true">{rb}</div>'
-            '<span class="sig-logo"><img src="assets/monogram-outline.png" alt=""></span></div>'
+            f'<span class="sig-logo"><img src="{asset("monogram-outline.png")}" alt=""></span></div>'
             f'<img class="ir-word" src="assets/wordmark-white.png" alt="{SITE_NAME}">'
             '<button class="intro-enter" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M8 5v14l11-7z"/><path class="i-pause" d="M7 5.5h3.6v13H7zM13.4 5.5H17v13h-3.6z"/></svg><span>Press play</span></button>'
             f'<div class="intro-wave" aria-hidden="true"><svg class="wave" viewBox="0 0 {96 * 2 * 5} 100" preserveAspectRatio="none">{rects}</svg></div></div>')
