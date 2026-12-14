@@ -206,8 +206,10 @@ def btd_cards(p, limit=None):
             img = f'<img src="{p}{web_image(rel, "media/btd/" + i["ig"] + ".jpg", 900)}" alt="" loading="lazy">'
         w = f' With {esc(i["with"])}.' if i.get('with') else ''
         cls = 'btd' if img else 'btd btd-noimg'
-        out += (f'<a class="{cls}" data-ig="{i["ig"]}" href="https://www.instagram.com/reel/{i["ig"]}/" target="_blank" rel="noopener" aria-label="Play Before the Drop: {esc(i["artist"])}">'
-                f'{img}{PLAY}<span class="btd-text"><span class="kicker">Before the Drop · {nice_date(i["date"])}</span><b>{esc(i["artist"])}</b><small>{esc(i.get("note",""))}{w}</small></span></a>')
+        # the reel cover already carries the artist's name: with the cover the text goes under the card, not over it
+        over = '' if img else f'<span class="btd-text"><span class="kicker">Before the Drop · {nice_date(i["date"])}</span><b>{esc(i["artist"])}</b></span>'
+        out += (f'<div class="btd-item"><a class="{cls}" data-ig="{i["ig"]}" href="https://www.instagram.com/reel/{i["ig"]}/" target="_blank" rel="noopener" aria-label="Play Before the Drop: {esc(i["artist"])}">'
+                f'{img}{PLAY}{over}</a><p class="btd-cap"><span class="kicker">{nice_date(i["date"])}</span>{esc(i.get("note",""))}{w}</p></div>')
     return out
 
 def intro_overlay():

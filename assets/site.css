@@ -397,3 +397,9 @@ html.intro-on{overflow:hidden}
 
 @media (max-width:760px){.home-oc .hero-text{padding:36px 14px 12px}.home-oc .h1{font-size:26px;margin:6px 0 0}.home-oc .q{display:none}.home-oc .play{top:34%;width:52px;height:52px;margin:-26px 0 0 -26px}.home-oc .play svg{width:20px;height:20px}}
 @media (max-width:520px){.intro-stage{width:46vw}}
+.btd-item{min-width:0}
+.btd-cap{font-size:13px;line-height:1.4;color:#bdbdbd;margin-top:10px}
+.btd-cap .kicker{display:block;font-size:10px;margin-bottom:4px}
+.btd-row .btd-cap{display:none}
+.btd .play{top:42%}
+@media (max-width:760px){.btd-row .btd-item{flex:0 0 58%;scroll-snap-align:start}.btd-row .btd{flex:none}}
