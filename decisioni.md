@@ -200,3 +200,6 @@
   link di un dataset Apify. Se una cover da' "Network is unreachable", rileggere quel post da solo con Apify e rilanciare.
 - Le label delle Top Track di settembre-novembre vengono dagli handle Instagram delle caption (es. @savedrecords ->
   Saved Records): da ricontrollare quando si aggiungono i link Spotify.
+- **Link Spotify di settembre-novembre (14/12 sera):** cercati uno per uno su open.spotify.com dal Chrome di A (ricerca
+  "artista titolo", presa la versione corta con artisti e titolo uguali alla caption). Label mancanti prese dalla riga del
+  copyright su Spotify: PVCLB (Cristina Lazic), Rendezvous (IDEMI; Spotify scrive "Isekai Records/ Rendezvous/ broke").
