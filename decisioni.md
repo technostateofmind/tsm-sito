@@ -180,3 +180,5 @@
   7 MB, e senza video non serve installare niente sui computer. I 21 articoli gia' online hanno ancora i loro video: da
   decidere se toglierli.
 - Il sito non legge dal Drive: quando nasce un articolo le sue immagini vengono copiate, rimpicciolite, in `media/<slug>/`.
+- 14/12 sera: tolti i 26 video dai 13 articoli che li avevano (ok di Tia); restano le immagini. Il repository scende da
+  circa 86 MB a 7 MB di media.

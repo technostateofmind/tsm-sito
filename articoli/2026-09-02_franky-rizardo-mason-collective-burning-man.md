@@ -6,9 +6,6 @@ section: news
 tags: [Burning Man, Mason Collective, Franky Rizardo, Black Rock City, Tech house]
 media:
   - {type: image, src: foto/bm/mason_bikes_frame.jpg, caption: "Mason Collective on the playa, Black Rock City"}
-  - {type: video, src: cards/2026-09-03_bm_slide2_franky.mp4, caption: "Franky Rizardo. Video: @padrepresents via @lomasunder"}
-  - {type: video, src: cards/2026-09-03_bm_slide3_mason.mp4, caption: "Mason Collective. Video: @technopacha"}
-  - {type: video, src: cards/2026-09-03_bm_slide4_crowd.mp4, caption: "The crowd under the shade. Video: @technopacha"}
 instagram: https://www.instagram.com/p/Dcy5wHGAAqM/
 credits: "Video: @padrepresents, @technopacha, @lomasunder"
 details:

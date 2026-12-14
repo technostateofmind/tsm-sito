@@ -6,7 +6,6 @@ section: news
 tags: [Luciano, DJ Mag, Top 100 DJs, UNVRS, Ibiza, Cadenza, Vagabundos, House music]
 media:
   - {type: image, src: foto/2026-10-08_luciano_podium.jpg, caption: "Luciano on stage at Top 100 DJs LIVE, [UNVRS] Ibiza, 6 October 2026. Photo via @magikluciano"}
-  - {type: video, src: video/2026-10-08_luciano_speech_cut.mp4, caption: "Luciano's speech on stage. Video via @magikluciano"}
 instagram: https://www.instagram.com/p/DePUNO2CJyb/
 likes: 75
 focus: "50% 30%"

@@ -6,12 +6,6 @@ section: news
 tags: [Seth Troxler, Mochakk, Circoloco, DC-10, Ibiza, YouTube, House music]
 media:
   - {type: image, src: foto/2026-09-21_troxler-mochakk/troxler_10.jpg, caption: "The Garden at DC-10. Photo: @lxrd_jaja via @stroxler"}
-  - {type: video, src: cards/2026-09-21_troxler-mochakk_slide2_isla.mp4, caption: "The last record, 'La Isla Bonita', and the Garden singing it back. Video: @fiestaybullst"}
-  - {type: video, src: cards/2026-09-21_troxler-mochakk_slide3_circo1.mp4, caption: "Seth Troxler vs Mochakk, 24 August. Video: @circolocoibiza"}
-  - {type: video, src: cards/2026-09-21_troxler-mochakk_slide4_circo2.mp4, caption: "Video: @circolocoibiza"}
-  - {type: video, src: cards/2026-09-21_troxler-mochakk_slide5_circo3.mp4, caption: "Video: @circolocoibiza"}
-  - {type: video, src: cards/2026-09-21_troxler-mochakk_slide6_circo4.mp4, caption: "Video: @circolocoibiza"}
-  - {type: video, src: cards/2026-09-21_troxler-mochakk_slide7_circo5.mp4, caption: "Video: @circolocoibiza"}
 instagram: https://www.instagram.com/p/DdjqNvCDguR/
 likes: 398
 focus: "50% 30%"

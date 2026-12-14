@@ -7,7 +7,6 @@ section: news
 tags: [Chris Stassy, U Know Me, Marz Fay, CSS, House music]
 media:
   - {type: image, src: foto/chris-stassy.jpg, caption: "Chris Stassy. Photo: @chrisstassy"}
-  - {type: video, src: video/slide2-stassy-uknowme.mp4, caption: "The announcement film for 'U Know Me'. Video: @chrisstassy"}
 instagram: https://www.instagram.com/p/DctQLxhE7ZK/
 credits: "Photo and video: @chrisstassy"
 details:

@@ -6,9 +6,6 @@ section: news
 tags: [Joseph Capriati, Jamie Jones, Chris Stassy, Metamorfosi, Amnesia Ibiza, Ibiza, Techno]
 media:
   - {type: image, src: foto/2026-10-01_capriati_closing_frame.jpg, caption: "The Main Room at Amnesia on the Metamorfosi closing. Video still: @metamorfosi.ofc"}
-  - {type: video, src: video/2026-10-01_capriati_slide2.mp4, caption: "Metamorfosi closing, 29 September. Video: @metamorfosi.ofc"}
-  - {type: video, src: video/2026-10-01_capriati_slide3.mp4, caption: "Video: @metamorfosi.ofc"}
-  - {type: video, src: video/2026-10-01_capriati_slide4.mp4, caption: "The B3B from the floor. Video: @ibizaspotlight"}
 instagram: https://www.instagram.com/p/Dd9OP2fFT4A/
 likes: 186
 focus: "50% 45%"

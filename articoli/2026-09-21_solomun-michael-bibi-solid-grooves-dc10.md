@@ -6,7 +6,6 @@ section: news
 tags: [Solomun, Michael Bibi, Solid Grooves, DC-10, Ibiza, Pacha, House music]
 media:
   - {type: image, src: foto/2026-09-21_solomun-bibi/glamcult_1_crop.jpg, caption: "Solomun. Photo: @nickvantiem for Glamcult"}
-  - {type: video, src: cards/2026-09-21_solomun-bibi_slide2.mp4, caption: "Solomun b2b Michael Bibi on the Terrace at DC-10. Video: @solidgroovesuk"}
 instagram: https://www.instagram.com/p/DdjjruyAtdQ/
 likes: 371
 focus: "50% 25%"

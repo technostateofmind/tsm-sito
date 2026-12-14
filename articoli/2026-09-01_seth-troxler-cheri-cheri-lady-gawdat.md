@@ -7,7 +7,6 @@ tags: [Seth Troxler, Gawdat, Slacker 85, Cheri Cheri Lady, Modern Talking, House
 media:
   - {type: image, src: foto/seth-troxler-slacker.jpg, caption: "Seth Troxler. Photo: @stroxler"}
   - {type: image, src: foto/cheri-cheri-lady-cover.jpg, caption: "Gawdat, 'Cheri Cheri Lady', Slacker 85"}
-  - {type: video, src: video/slide2-troxler-final.mp4, caption: "Seth Troxler drops 'Cheri Cheri Lady' at Deep House Bible, Egypt. Video: @beatport"}
 instagram: https://www.instagram.com/p/DcvgVQ6iAbl/
 credits: "Photo: @stroxler. Artwork: Slacker 85 via Beatport. Video: @beatport"
 details:

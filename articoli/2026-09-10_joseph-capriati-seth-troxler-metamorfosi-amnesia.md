@@ -6,11 +6,6 @@ section: news
 tags: [Joseph Capriati, Seth Troxler, Ryan Elliott, Metamorfosi, Amnesia Ibiza, Techno]
 media:
   - {type: image, src: foto/metamorfosi-cover.jpg, caption: "Seth Troxler, Joseph Capriati and Ryan Elliott at Amnesia. Photo: @metamorfosi.ofc"}
-  - {type: video, src: video/meta-slide2-troxler.mp4, caption: "Capriati b2b Troxler, the Terrace. Video: @metamorfosi.ofc"}
-  - {type: video, src: video/meta-slide3-elliott.mp4, caption: "Capriati b2b Ryan Elliott, the Club Room. Video: @metamorfosi.ofc"}
-  - {type: video, src: video/meta-slide4.mp4, caption: "Video: @metamorfosi.ofc"}
-  - {type: video, src: video/meta-slide5.mp4, caption: "Video: @metamorfosi.ofc"}
-  - {type: video, src: video/meta-slide6-elliott.mp4, caption: "Capriati b2b Ryan Elliott. Video: @metamorfosi.ofc"}
 instagram:
 credits: "Photo and video: @metamorfosi.ofc"
 details:

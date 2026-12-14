@@ -6,7 +6,6 @@ section: news
 tags: [Chinonegro, Club Space Miami, "BLOND:ISH", Yamagucci, Miami, Tech house]
 media:
   - {type: image, src: foto/2026-10-02_chinonegro_space_cover.jpg, caption: "Chinonegro on the Terrace at Club Space Miami, 25 September 2026."}
-  - {type: video, src: video/2026-10-02_chinonegro_slide2_V1.mp4, caption: "Friday night on the Terrace."}
 instagram: https://www.instagram.com/p/Dd_VJTqHBY3/
 likes: 536
 focus: "30% 50%"

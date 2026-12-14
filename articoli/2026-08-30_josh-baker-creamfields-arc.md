@@ -6,7 +6,6 @@ section: news
 tags: [Josh Baker, Creamfields, My Place, Breaking Point, House music]
 media:
   - {type: image, src: foto/jb-breaking-point.jpg, caption: "Josh Baker. Photo: @joshbaker"}
-  - {type: video, src: video/slide2-jb-creamfields.mp4, caption: "The Arc, Creamfields, Saturday 29 August. Video: @joshbaker"}
 instagram: https://www.instagram.com/p/Dcqv8HRDQzP/
 credits: "Photo and video: @joshbaker"
 details:

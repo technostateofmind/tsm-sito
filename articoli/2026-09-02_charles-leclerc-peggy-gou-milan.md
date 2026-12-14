@@ -5,7 +5,6 @@ date: 2026-09-02
 section: news
 tags: [Peggy Gou, Charles Leclerc, Ferrari, Monza, Formula 1, Milan]
 media:
-  - {type: video, src: cards/2026-09-03_f1_slide2_leclerc.mp4, caption: "Charles Leclerc on Peggy Gou's CDJs. Video: @scuderiaferrari"}
   - {type: image, src: foto/f1/ferrari_cover.jpg, caption: "Peggy Gou and Charles Leclerc, Palazzo Reale, Milan. Photo: @scuderiaferrari"}
 instagram: https://www.instagram.com/p/DczJLvcE-V2/
 credits: "Video and photo: @scuderiaferrari"

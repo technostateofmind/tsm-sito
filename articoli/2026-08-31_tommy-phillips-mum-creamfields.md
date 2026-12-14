@@ -6,7 +6,6 @@ section: news
 tags: [Tommy Phillips, Creamfields, NEXUP, Tech house, Max Dean]
 media:
   - {type: image, src: foto/tp-vegas-3072.jpg, caption: "Tommy Phillips. Photo: @tommyphillipsdj"}
-  - {type: video, src: video/slide2-tp-creamfields-v2.mp4, caption: "The NEXUP arena, Creamfields, Friday 28 August. Video: @itsjustpembo, @ethnfilm"}
 instagram: https://www.instagram.com/p/Dctd5RukXoY/
 credits: "Photo: @tommyphillipsdj. Video: @itsjustpembo, @ethnfilm"
 details:

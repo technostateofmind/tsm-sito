@@ -6,7 +6,6 @@ section: news
 tags: [Brunello, Tiga, ARC Music Festival, Chicago, Mellow Circus, Turbo Recordings, House music]
 media:
   - {type: image, src: foto/2026-09-09_brunello-tiga/brunello_cover.jpg, caption: "Brunello. Photo: @brunello_mellowcircus"}
-  - {type: video, src: foto/2026-09-09_brunello-tiga/slide2.mp4, caption: "Tiga b2b Brunello, Expansions stage, ARC 2026. Video: @rachelbryner"}
 instagram:
 credits: "Photo: @brunello_mellowcircus. Video: @rachelbryner"
 details:
