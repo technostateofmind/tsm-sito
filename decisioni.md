@@ -130,3 +130,12 @@
   scritta Techno State of Mind e il tasto PRESS PLAY. Restano i quattro colpi di cassa al play (in attesa del si' o no di Tia).
 - La versione "linea piatta che diventa onda" (terzo giro) non e' stata buttata: si vede aggiungendo `?intro=line`
   all'indirizzo, per confrontarle. Quando Tia sceglie, l'altra si toglie dal codice.
+
+## 14/12/2026 (sera, quinto giro) — Apertura: tutto si muove, 128 BPM
+- Indicazioni di Tia: gli piacevano anche le onde sonore in basso; i cerchi esterni devono propagarsi dal contorno del
+  logo come prima, non stare fermi; tutto deve muoversi a ritmo (127-128 BPM).
+- Fatto: un solo tempo per tutto, **128 BPM** (variabile `--beat` nel css). Dal contorno bianco del logo parte un cerchio
+  a ogni battuta e si allarga fino a sparire; il logo batte sul tempo; l'onda gira attorno alla corona di puntini (un giro
+  ogni 8 battute); in basso e' tornata la forma d'onda che scorre, con quattro barre per battuta e la prima piu' alta
+  (la cassa). Al play la corona diventa un'onda piena, i cerchi partono piu' fitti, quattro colpi di cassa, poi il sito.
+- Tolta dal codice la versione "linea piatta" (`?intro=line`): la direzione scelta e' questa. Resta nella storia del repository.

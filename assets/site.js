@@ -33,15 +33,15 @@ if(counters.length){
   const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   counters.forEach(el=>reduced?el.textContent=(+el.dataset.to).toLocaleString('en-US'):run(el));
 }
-// opening screen (home): press play -> the line becomes a sound wave, four soft kicks, the screen opens. Once per browser session.
+// opening screen (home), 128 BPM: press play -> full sound wave, four soft kicks, the site opens. Once per browser session.
 const intro=document.getElementById('intro');
 if(intro){
   const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const kicks=()=>{try{const A=window.AudioContext||window.webkitAudioContext;if(!A)return;const c=new A(),m=c.createGain();m.gain.value=.32;m.connect(c.destination);
-    for(let i=0;i<4;i++){const t=c.currentTime+.03+i*.476,o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.setValueAtTime(150,t);o.frequency.exponentialRampToValueAtTime(44,t+.13);
+    for(let i=0;i<4;i++){const t=c.currentTime+.03+i*.46875,o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.setValueAtTime(150,t);o.frequency.exponentialRampToValueAtTime(44,t+.13);
       g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(i<3?1:.5,t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+.3);o.connect(g);g.connect(m);o.start(t);o.stop(t+.32);}
     setTimeout(()=>c.close(),2600);}catch(e){}};
-  const open=()=>{intro.classList.add('out');document.documentElement.classList.remove('intro-on');setTimeout(()=>intro.remove(),1100);};
+  const open=()=>{intro.classList.add('out');document.documentElement.classList.remove('intro-on');setTimeout(()=>intro.remove(),1200);};
   const play=()=>{if(intro.classList.contains('on'))return;intro.classList.add('on');try{sessionStorage.setItem('tsm-intro','1')}catch(e){}
     if(reduced){open();return;}kicks();setTimeout(open,1450);};
   intro.addEventListener('click',play);

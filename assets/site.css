@@ -394,73 +394,42 @@ a.home-oc:hover .cta{gap:16px}
  .btd-grid{grid-template-columns:1fr 1fr}
 }
 
-/* opening screen: silence, press play, the sound starts, the screen opens.  .v-rings = default, .v-line = ?intro=line */
+/* opening screen: everything moves at 128 BPM (--beat); press play -> full sound wave, the site opens */
 html.intro-on{overflow:hidden}
-.intro{position:fixed;inset:0;z-index:500;cursor:pointer;overflow:hidden}
-.intro.out{pointer-events:none}
-.intro.v-rings .il,.intro.v-line .ir{display:none}
+.intro{--beat:.46875s;position:fixed;inset:0;z-index:500;background:#000;cursor:pointer;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(10px,2.4vh,24px);padding-bottom:92px;transition:opacity .55s ease .5s,visibility 0s linear 1.1s}
+.intro.out{opacity:0;visibility:hidden;pointer-events:none}
 .intro .i-pause{display:none}
 .intro.on .i-play{display:none}.intro.on .i-pause{display:block}
-@keyframes intro-fade{from{opacity:0}}
-@keyframes intro-pop{from{transform:scale(0)}}
-@keyframes intro-ping{0%{transform:scale(1);opacity:.7}60%,100%{transform:scale(1.9);opacity:0}}
-@keyframes intro-blink{50%{opacity:.35}}
-@keyframes intro-beat{0%{transform:scale(1.09)}100%{transform:scale(1)}}
-
-/* --- rings */
-.ir{position:absolute;inset:0;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(10px,2.4vh,24px);transition:opacity .55s ease .5s}
-.sig{position:relative;width:min(54vh,84vw,500px);aspect-ratio:1;flex:none;transition:transform 1s cubic-bezier(.7,0,.84,0),opacity .45s ease .5s}
-.sig-ring{position:absolute;inset:calc(50% - var(--r)*1%);border-radius:50%;border:1px solid #fff;opacity:var(--o);animation:intro-fade 1s ease calc(.5s + var(--i)*110ms) backwards}
-.sig-ping{position:absolute;inset:35%;border-radius:50%;border:1px solid #fff;opacity:0;pointer-events:none}
-.sig-ping:first-of-type{animation:sig-ping 3.2s cubic-bezier(.1,.6,.3,1) 1.8s infinite}
-.sig-logo{position:absolute;inset:35%;border-radius:50%;background:#000;border:1.5px solid #fff;display:flex;align-items:center;justify-content:center;animation:intro-pop .7s cubic-bezier(.2,1.4,.4,1) .2s backwards}
+.sig{position:relative;width:min(50vh,84vw,480px);aspect-ratio:1;flex:none;transition:transform 1s cubic-bezier(.7,0,.84,0),opacity .45s ease .5s}
+/* circles leaving the logo outline, one per beat */
+.sig-ping{position:absolute;inset:35%;border-radius:50%;border:1px solid #fff;opacity:0;pointer-events:none;animation:sig-prop calc(var(--beat)*4) linear calc(.6s + var(--i)*var(--beat)) infinite}
+.sig-logo{position:absolute;inset:35%;border-radius:50%;background:#000;border:1.5px solid #fff;display:flex;align-items:center;justify-content:center;animation:intro-pop .7s cubic-bezier(.2,1.4,.4,1) .2s backwards,intro-beat var(--beat) ease-out .9s infinite}
 .sig-logo img{width:58%;height:auto;display:block}
-.sig-bars{position:absolute;inset:0;animation:intro-fade .9s ease .7s backwards}
+/* ring of dots with a wave running around it: one lap every 8 beats, two crests */
+.sig-bars{position:absolute;inset:0;animation:intro-fade .9s ease .6s backwards}
 .sig-bars i{position:absolute;left:calc(50% - 1px);bottom:50%;width:2px;height:10%;transform-origin:50% 100%;transform:rotate(var(--a)) translateY(-178%)}
-.sig-bars b{position:absolute;inset:0;background:#fff;border-radius:1px;transform-origin:50% 100%;transform:scaleY(.06);opacity:.7;transition:transform .5s cubic-bezier(.2,1.5,.4,1) calc(var(--k)*7ms),opacity .3s;animation:sig-idle 3.2s ease-in-out calc(1.8s + var(--k)*34ms) infinite}
-.ir-word{display:block;width:min(64vw,360px);height:auto;flex:none;animation:intro-fade .9s ease .9s backwards;transition:opacity .3s}
-.intro-enter{display:inline-flex;align-items:center;gap:10px;font-family:var(--head);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#000;background:#fff;border:1px solid #fff;border-radius:999px;padding:14px 26px 14px 20px;cursor:pointer;flex:none;animation:intro-fade .7s ease 1.3s backwards;transition:background .2s,color .2s,transform .2s,opacity .3s}
+.sig-bars b{position:absolute;inset:0;background:#fff;border-radius:1px;transform-origin:50% 100%;transform:scaleY(.06);opacity:.8;transition:opacity .3s;animation:sig-run calc(var(--beat)*4) ease-in-out calc(var(--k)*var(--beat)*8/96 - var(--beat)*8) infinite}
+.ir-word{display:block;width:min(64vw,360px);height:auto;flex:none;animation:intro-fade .9s ease .8s backwards;transition:opacity .3s}
+.intro-enter{display:inline-flex;align-items:center;gap:10px;font-family:var(--head);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#000;background:#fff;border:1px solid #fff;border-radius:999px;padding:14px 26px 14px 20px;cursor:pointer;flex:none;animation:intro-fade .7s ease 1.1s backwards;transition:background .2s,color .2s,transform .2s,opacity .3s}
 .intro-enter svg{width:16px;height:16px;fill:currentColor}
 .intro-enter:hover{background:#000;color:#fff;transform:scale(1.04)}
-.intro.on .sig-bars b{transform:scaleY(var(--h));opacity:1;animation:sig-dance var(--t) ease-in-out calc(.45s + var(--k)*7ms) infinite alternate}
-.intro.on .sig-ring{animation:sig-ripple .952s ease-out calc(var(--i)*120ms) infinite}
-.intro.on .sig-ping{animation:sig-ping 1.428s cubic-bezier(.1,.6,.3,1) infinite}
-.intro.on .sig-ping:nth-of-type(2){animation-delay:.476s}
-.intro.on .sig-ping:nth-of-type(3){animation-delay:.952s}
-.intro.on .sig-logo{animation:intro-beat .476s ease-out infinite}
-.intro.v-rings.out .ir{opacity:0}
+/* waveform at the bottom: four bars per beat, it scrolls 24 beats per loop */
+.intro-wave{position:absolute;left:0;right:0;bottom:0;height:92px;overflow:hidden;color:#fff;-webkit-mask:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent);mask:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent);animation:intro-fade 1s ease 1s backwards;transition:opacity .4s}
+.intro-wave:after{content:"";position:absolute;left:50%;top:8px;bottom:8px;width:1.5px;background:#fff}
+.wave{display:block;width:200%;min-width:2200px;height:100%;fill:currentColor;opacity:.45;animation:intro-scroll calc(var(--beat)*24) linear infinite;transition:opacity .3s}
+/* playing */
+.intro.on .sig-bars b{opacity:1;animation:sig-dance calc(var(--beat)*var(--t)) ease-in-out calc(var(--k)*-37ms) infinite alternate}
+.intro.on .sig-ping{border-width:1.5px;animation:sig-prop-on calc(var(--beat)*2) linear calc(var(--i)*var(--beat)*.5) infinite}
+.intro.on .wave{opacity:1}
 .intro.out .sig{transform:scale(6);opacity:0}
-.intro.out .ir-word,.intro.out .intro-enter{opacity:0}
-@keyframes sig-idle{0%,16%,100%{transform:scaleY(.06)}7%{transform:scaleY(.34)}}
-@keyframes sig-dance{from{transform:scaleY(var(--h))}to{transform:scaleY(calc(var(--h)*.3))}}
-@keyframes sig-ripple{0%{transform:scale(1);opacity:var(--o)}30%{transform:scale(1.045);opacity:1}100%{transform:scale(1);opacity:var(--o)}}
-@keyframes sig-ping{0%{transform:scale(1);opacity:.8}100%{transform:scale(3.4);opacity:0}}
-@media (max-width:600px){.intro-enter{font-size:11px;padding:13px 22px 13px 18px}}
-
-/* --- line (?intro=line) */
-.intro.v-line:before,.intro.v-line:after{content:"";position:absolute;left:0;right:0;height:50.2%;background:#000;transition:transform .9s cubic-bezier(.76,0,.24,1)}
-.intro.v-line:before{top:0}.intro.v-line:after{bottom:0}
-.il{position:absolute;inset:0;z-index:1}
-.il>*{position:absolute}
-.intro-brand{left:0;right:0;bottom:calc(50% + clamp(100px,18vh,180px));display:flex;flex-direction:column;align-items:center;gap:clamp(14px,2.6vh,24px);transition:opacity .35s}
-.intro-mono{width:clamp(44px,6.4vh,62px);height:auto;display:block;animation:intro-fade .9s ease .15s backwards}
-.intro-word{width:min(66vw,400px);height:auto;display:block;animation:intro-fade .9s ease .4s backwards}
-.intro-line{left:0;right:0;top:50%;height:min(28vh,250px);transform:translateY(-50%);display:flex;align-items:center;justify-content:space-between;padding:0 3vw;-webkit-mask:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);animation:intro-fade 1s ease .7s backwards;transition:opacity .5s}
-.intro-line i{display:block;flex:none;width:3px;height:3px;border-radius:2px;background:#fff;opacity:.55;transition:height .55s cubic-bezier(.2,1.5,.4,1) calc(var(--d)*7ms),opacity .3s;animation:intro-idle 3.2s ease-in-out calc(1.6s + var(--d)*26ms) infinite}
-.intro-play{left:50%;top:50%;width:92px;height:92px;margin:-46px 0 0 -46px;border-radius:50%;background:#000;border:1.5px solid #fff;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;animation:intro-pop .7s cubic-bezier(.2,1.4,.4,1) .9s backwards;transition:background .2s,color .2s,transform .2s,opacity .35s}
-.intro-play:before{content:"";position:absolute;inset:-1.5px;border-radius:50%;border:1px solid #fff;opacity:0;animation:intro-ping 3.2s cubic-bezier(.1,.6,.3,1) 1.6s infinite;pointer-events:none}
-.intro-play svg{width:34px;height:34px;fill:currentColor}
-.intro-play:hover{background:#fff;color:#000;transform:scale(1.06)}
-.intro-hint{left:0;right:0;top:calc(50% + 74px);text-align:center;font-family:var(--head);font-size:11px;letter-spacing:.34em;text-indent:.34em;text-transform:uppercase;color:#fff;animation:intro-fade .9s ease 1.3s backwards,intro-blink 1.6s ease-in-out 2.4s infinite;transition:opacity .25s}
-.intro.on .intro-line i{height:calc(var(--h)*100%);opacity:1;animation:intro-dance var(--t) ease-in-out calc(.5s + var(--d)*7ms) infinite alternate}
-.intro.on .intro-play{background:#fff;color:#000;animation:intro-beat .476s ease-out infinite}
-.intro.on .intro-play:before{animation:intro-ping .476s cubic-bezier(.1,.6,.3,1) infinite}
-.intro.on .intro-hint{opacity:0;animation:none}
-.intro.on .intro-mono{animation:intro-beat .476s ease-out infinite}
-.intro.v-line.out:before{transform:translateY(-101%)}.intro.v-line.out:after{transform:translateY(101%)}
-.intro.out .intro-brand,.intro.out .intro-play{opacity:0}
-.intro.out .intro-line{opacity:0;transition:opacity .6s ease .15s}
-@keyframes intro-idle{0%,18%,100%{transform:scaleY(1)}7%{transform:scaleY(4.5)}}
-@keyframes intro-dance{from{transform:scaleY(1)}to{transform:scaleY(.42)}}
-@media (max-width:760px){.intro-line{padding:0 2vw;height:min(24vh,200px)}.intro-line i{width:2px}.intro-line i:nth-child(even){display:none}.intro-play{width:78px;height:78px;margin:-39px 0 0 -39px}.intro-play svg{width:28px;height:28px}.intro-hint{top:calc(50% + 62px);font-size:10px}.intro-brand{bottom:calc(50% + clamp(88px,16vh,140px))}}
-@media (prefers-reduced-motion:reduce){.intro *,.intro *:before{animation:none!important}.intro:before,.intro:after{transition:none!important}}
+.intro.out .ir-word,.intro.out .intro-enter,.intro.out .intro-wave{opacity:0}
+@keyframes intro-fade{from{opacity:0}}
+@keyframes intro-pop{from{transform:scale(0)}}
+@keyframes intro-beat{0%{transform:scale(1.07)}100%{transform:scale(1)}}
+@keyframes intro-scroll{to{transform:translateX(-50%)}}
+@keyframes sig-prop{0%{inset:35%;opacity:0}6%{opacity:.75}100%{inset:-4%;opacity:0}}
+@keyframes sig-prop-on{0%{inset:35%;opacity:1}100%{inset:-10%;opacity:0}}
+@keyframes sig-run{0%,34%,100%{transform:scaleY(.06)}14%{transform:scaleY(.62)}}
+@keyframes sig-dance{from{transform:scaleY(var(--h))}to{transform:scaleY(calc(var(--h)*.28))}}
+@media (max-width:600px){.intro{padding-bottom:72px}.intro-wave{height:72px}.intro-enter{font-size:11px;padding:13px 22px 13px 18px}}
+@media (prefers-reduced-motion:reduce){.intro *,.intro *:before{animation:none!important}.intro{transition:opacity .2s,visibility 0s linear .2s}.sig-ping{display:none}}
