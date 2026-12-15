@@ -8,7 +8,7 @@ media:
   - {type: image, src: "drive:post/2026/2026-12-15_carl-cox-says-there-s-no-chance-of-getting-18-to-25-year-olds/materiali/1-di-3.jpg", caption: "Carl Cox, the subject of a Guardian Q&A in which he talks about phones on the dancefloor."}
 instagram: https://www.instagram.com/p/Dg-ej_GG7-R/
 focus: "50% 30%"
-gestionale: 4
+credits: "Photo: @carlcoxofficial on Instagram"
 ---
 **Carl Cox** has been answering readers' questions in The Guardian, and one of his replies has been circulating. Asked about phones on the dancefloor, he said that when it comes to anyone aged 18 to 25, there is "no chance" of them leaving the phone in their pocket.
 
