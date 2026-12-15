@@ -1,12 +1,14 @@
 name: Sito
 
 # Costruisce il sito e lo pubblica su GitHub Pages.
-# Parte da solo a ogni modifica su main, ogni lunedi' mattina, e a mano dal tab Actions.
+# Parte da solo a ogni modifica su main, ogni ora (per prendere gli articoli nuovi dal gestionale), ogni lunedi'
+# mattina, e a mano dal tab Actions. Il giro di ogni ora ricostruisce il sito solo se e' arrivato qualcosa di nuovo.
 on:
   push:
     branches: [main]
   schedule:
-    - cron: '17 4 * * 1'   # lunedi' 04:17 UTC (05:17 in Italia d'inverno)
+    - cron: '23 * * * *'   # ogni ora, al minuto 23: articoli nuovi dal gestionale
+    - cron: '17 4 * * 1'   # lunedi' 04:17 UTC (05:17 in Italia d'inverno): ricostruzione completa
   workflow_dispatch:
     inputs:
       apify_dataset_url:
@@ -25,6 +27,8 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      fare: ${{ steps.cosa.outputs.fare }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -32,26 +36,48 @@ jobs:
           python-version: '3.12'
           cache: pip
       - run: pip install -r requirements.txt
+      - name: Articoli nuovi dal gestionale (i post usciti che diventano articolo)
+        run: python tools/dal_gestionale.py
       - name: Scarica le immagini che mancano (miniature YouTube, cover dei reel)
         run: python tools/fetch_media.py
         env:
           APIFY_DATASET_URL: ${{ inputs.apify_dataset_url }}
-      - name: Salva nel repository le immagini scaricate
+      - name: Costruisce il sito (un articolo arrivato dal gestionale che rompe la build non entra nel repository)
         run: |
-          if [ -n "$(git status --porcelain immagini)" ]; then
+          if ! python build.py; then
+            echo "::warning::La build non riesce con gli articoli arrivati dal gestionale: li lascio fuori e ricostruisco con quelli di prima."
+            git checkout -- articoli media
+            git clean -fdq articoli media
+            python build.py
+          fi
+      - name: Salva nel repository articoli e immagini nuovi
+        id: salva
+        run: |
+          if [ -n "$(git status --porcelain articoli media immagini)" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add immagini
-            git commit -m "Immagini scaricate dalla build (miniature OFFCLUB, cover Before the Drop)"
-            git push || echo "push non riuscito: le immagini restano valide per questa build"
+            git add articoli media immagini
+            git commit -m "Dalla build: articoli dal gestionale e immagini scaricate"
+            git push || echo "push non riuscito: quello che e' arrivato vale comunque per questa build"
+            echo "nuovo=si" >> "$GITHUB_OUTPUT"
           fi
-      - run: python build.py
+      - name: Serve pubblicare?
+        id: cosa
+        run: |
+          # il giro di ogni ora pubblica solo se e' arrivato qualcosa; gli altri avvii pubblicano sempre
+          if [ "${{ github.event_name }}" != "schedule" ] || [ "${{ github.event.schedule }}" != "23 * * * *" ] || [ "${{ steps.salva.outputs.nuovo }}" = "si" ]; then
+            echo "fare=si" >> "$GITHUB_OUTPUT"
+          else
+            echo "niente di nuovo: il sito resta com'e'"
+          fi
       - run: rm -f out/_artifact-index.html   # serve solo per l'anteprima dentro Claude
       - uses: actions/upload-pages-artifact@v3
+        if: steps.cosa.outputs.fare == 'si'
         with:
           path: out
   deploy:
     needs: build
+    if: needs.build.outputs.fare == 'si'
     runs-on: ubuntu-latest
     environment:
       name: github-pages

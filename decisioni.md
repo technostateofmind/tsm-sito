@@ -203,3 +203,10 @@
 - **Link Spotify di settembre-novembre (14/12 sera):** cercati uno per uno su open.spotify.com dal Chrome di A (ricerca
   "artista titolo", presa la versione corta con artisti e titolo uguali alla caption). Label mancanti prese dalla riga del
   copyright su Spotify: PVCLB (Cristina Lazic), Rendezvous (IDEMI; Spotify scrive "Isekai Records/ Rendezvous/ broke").
+
+## 15/12/2026 — Gli articoli arrivano dal gestionale
+Richiesta di Tia: il sito deve essere sempre aggiornato senza passare da una persona o da una chat. Il gestionale prepara
+l'articolo quando il post esce; questo repository lo va a prendere ogni ora (`tools/dal_gestionale.py`, cron nel workflow).
+Scelto il "tirare" invece dello "spingere": cosi' il gestionale non ha bisogno di una chiave per scrivere qui, e il feed
+contiene solo contenuti gia' destinati al sito. Il giro di ogni ora pubblica solo se e' arrivato qualcosa.
+

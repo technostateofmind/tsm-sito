@@ -19,6 +19,17 @@ del progetto TSM) fa ripartire la build, e un paio di minuti dopo il sito e' agg
 | `tools/fetch_media.py` | gira nella build in cloud: scarica le miniature YouTube degli episodi OFFCLUB e le cover dei reel Before the Drop che mancano, e la build le salva in `immagini/` |
 | `build.py` | il generatore: legge tutto quanto sopra e scrive `out/` (che non si salva nel repo) |
 
+## Articoli che arrivano da soli dal gestionale (dal 15/12/2026)
+Quando un post esce su Instagram dal gestionale (`tsm-gestionale.fly.dev`), il gestionale prepara l'articolo e le
+immagini pulite in formato web. La build di questo repository, **ogni ora**, li legge da `/sito/feed.json` con
+`tools/dal_gestionale.py`, li copia in `articoli/` e `media/`, li salva qui e pubblica il sito.
+- Gli articoli nati cosi' hanno `gestionale: <numero>` nell'intestazione. Solo quelli vengono aggiornati dalla build.
+- La build aggiunge e aggiorna, **non cancella mai**. Per togliere o correggere un articolo: modificare o eliminare qui il
+  file in `articoli/` (e la sua cartella in `media/`). Se si corregge a mano, togliere la riga `gestionale:` dall'intestazione,
+  altrimenti al giro dopo torna la versione del gestionale finche' il gestionale la tiene (30 giorni).
+- Un articolo che romperebbe la build viene lasciato fuori: il sito resta quello di prima e la build lo segnala.
+- Gli originali delle immagini stanno su Google Drive, nella cartella del post (`materiali/`, e `articolo/` con questa stessa versione web).
+
 ## Aggiungere un articolo
 1. `articoli/AAAA-MM-GG_titolo-breve.md` con l'intestazione come gli altri.
 2. I suoi media in `media/AAAA-MM-GG_titolo-breve/`, numerati nell'ordine dell'intestazione:
